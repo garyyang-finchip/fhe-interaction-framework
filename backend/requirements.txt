@@ -1,0 +1,5 @@
+# The chain driver, the recorded backend, the vector tool and the filing package builder.
+# Python 3.9 or later.
+web3>=7.6,<9
+pynacl>=1.5
+jsonschema>=4

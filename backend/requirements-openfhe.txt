@@ -1,0 +1,3 @@
+# The live backend, in addition to requirements.txt. The wheel exists for CPython 3.12 on x86-64 Linux.
+openfhe==1.6.1
+numpy

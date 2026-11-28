@@ -1,0 +1,117 @@
+{
+  "fheif": "backend-conformance/1",
+  "backend": "openfhe",
+  "bits": 8,
+  "cases": [
+    {
+      "case": "programs give the plain result for quotes 250, 246 and cap 248",
+      "passed": true,
+      "detail": "deal 1"
+    },
+    {
+      "case": "programs give the plain result for quotes 3, 9 and cap 200",
+      "passed": true,
+      "detail": "deal 1"
+    },
+    {
+      "case": "programs give the plain result for quotes 7, 7 and cap 7",
+      "passed": true,
+      "detail": "deal 1"
+    },
+    {
+      "case": "programs give the plain result for quotes 90, 80 and cap 79",
+      "passed": true,
+      "detail": "deal 0"
+    },
+    {
+      "case": "programs give the plain result for quotes 0, 255 and cap 0",
+      "passed": true,
+      "detail": "deal 1"
+    },
+    {
+      "case": "programs give the plain result for quotes 255, 255 and cap 255",
+      "passed": true,
+      "detail": "deal 1"
+    },
+    {
+      "case": "view-client: one ciphertext, zero beyond its layout",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "case": "view-supplier-a: one ciphertext, zero beyond its layout",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "case": "view-supplier-b: one ciphertext, zero beyond its layout",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "case": "view-public: one ciphertext, zero beyond its layout",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "case": "re-execution gives identical bytes",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "case": "fewer than all shares do not give the plaintext",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "case": "the key material of the second epoch differs from the first",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "case": "shares of the first epoch do not open an object of the second",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "case": "shares of the second epoch open it",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "case": "objects of two epochs are refused together",
+      "passed": true,
+      "detail": "ext.h:l.281:TypeCheck(): Ciphertexts were not encrypted with same keys"
+    },
+    {
+      "case": "a value outside the declared range is refused at encryption",
+      "passed": true,
+      "detail": "ValueError: value out of the declared range"
+    },
+    {
+      "case": "an unknown program is refused",
+      "passed": true,
+      "detail": "ValueError: unknown program no-such-program"
+    },
+    {
+      "case": "a program is refused the wrong number of inputs",
+      "passed": true,
+      "detail": "ValueError: cap-check takes 2 input object(s)"
+    },
+    {
+      "case": "an object of another profile is refused, not converted",
+      "passed": true,
+      "detail": "ValueError: not a protected object of this profile"
+    },
+    {
+      "case": "the executor's process was given no share",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "case": "each holder's process was given its own shares only",
+      "passed": true,
+      "detail": ""
+    }
+  ]
+}

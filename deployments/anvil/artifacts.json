@@ -1,0 +1,716 @@
+{
+ "fheif": "artifacts/1",
+ "run": "20261128-local",
+ "backend": "OpenFHE threshold BFV over bits",
+ "bits": 16,
+ "gasUsed": 38829148,
+ "steps": [
+  {
+   "method": "ceremony",
+   "manifest": {
+    "fheif": "key-material/1",
+    "context": "0x6ba54c4546771658e4f0e63a1dbb3166b0cf50acc536227029a14713b5ad1396",
+    "jointPublicKey": "0x674d9f855a259012fd40d19cf0f4762d79c32f9b225bf0ebcc09fae1da754d64",
+    "evaluationKey": "0x0d6518f7dbc354309794b7424c0c951269c300dd2ace2b971c449aefacfca999"
+   }
+  },
+  {
+   "method": "encrypt",
+   "commitment": "5047f4b3949a39bddb3f98b087a3fa75ea8a94a8eeec6229adf33bf34f069e66",
+   "report": {
+    "bytes": 29399261
+   }
+  },
+  {
+   "method": "encrypt",
+   "commitment": "63eaa89d8a7dca4051ba9a6208497eaeaa1f38e935b470ddf54e13e799fcc087",
+   "report": {
+    "bytes": 29399261
+   }
+  },
+  {
+   "method": "encrypt",
+   "commitment": "26a78a4557b63c054ce737219ea4571c100d07068d53df8f531adc601b248e1f",
+   "report": {
+    "bytes": 29399261
+   }
+  },
+  {
+   "method": "execute",
+   "commitment": "e2a6fb6a8eaac78c34a36ab6ea6bc847e4d7a8eaf4ad37bd4e50188308ad02a9",
+   "report": {
+    "program": "best-quote",
+    "multiplications": 96,
+    "seconds": 3.85,
+    "bytes": 31236234
+   }
+  },
+  {
+   "method": "execute",
+   "commitment": "e2a6fb6a8eaac78c34a36ab6ea6bc847e4d7a8eaf4ad37bd4e50188308ad02a9",
+   "report": {
+    "program": "best-quote",
+    "multiplications": 96,
+    "seconds": 3.92,
+    "bytes": 31236234
+   }
+  },
+  {
+   "method": "execute",
+   "commitment": "35faacf8eece7deccd361740b1320c0eaaf5c8f6e739033a02dd8e7079517a6e",
+   "report": {
+    "program": "cap-check",
+    "multiplications": 80,
+    "seconds": 3.24,
+    "bytes": 33073207
+   }
+  },
+  {
+   "method": "execute",
+   "commitment": "35faacf8eece7deccd361740b1320c0eaaf5c8f6e739033a02dd8e7079517a6e",
+   "report": {
+    "program": "cap-check",
+    "multiplications": 80,
+    "seconds": 3.18,
+    "bytes": 33073207
+   }
+  },
+  {
+   "method": "execute",
+   "commitment": "ba2d71311b12299ea8e4e50919383ba15299c5787410634152c54ddc9633b005",
+   "report": {
+    "program": "view-client",
+    "multiplications": 17,
+    "seconds": 0.87,
+    "bytes": 1836986
+   }
+  },
+  {
+   "method": "execute",
+   "commitment": "ba2d71311b12299ea8e4e50919383ba15299c5787410634152c54ddc9633b005",
+   "report": {
+    "program": "view-client",
+    "multiplications": 17,
+    "seconds": 1.06,
+    "bytes": 1836986
+   }
+  },
+  {
+   "method": "execute",
+   "commitment": "43ee158e6c258d09b26744138c3475e27086e7574a68f2e5a697ceffa1fdb4cd",
+   "report": {
+    "program": "view-supplier-a",
+    "multiplications": 1,
+    "seconds": 0.07,
+    "bytes": 1836986
+   }
+  },
+  {
+   "method": "execute",
+   "commitment": "43ee158e6c258d09b26744138c3475e27086e7574a68f2e5a697ceffa1fdb4cd",
+   "report": {
+    "program": "view-supplier-a",
+    "multiplications": 1,
+    "seconds": 0.05,
+    "bytes": 1836986
+   }
+  },
+  {
+   "method": "execute",
+   "commitment": "1669d761c83b95a566f97904ade6975f10f4e521e8ab307389137ac771ebe13d",
+   "report": {
+    "program": "view-supplier-b",
+    "multiplications": 1,
+    "seconds": 0.07,
+    "bytes": 1836986
+   }
+  },
+  {
+   "method": "execute",
+   "commitment": "1669d761c83b95a566f97904ade6975f10f4e521e8ab307389137ac771ebe13d",
+   "report": {
+    "program": "view-supplier-b",
+    "multiplications": 1,
+    "seconds": 0.05,
+    "bytes": 1836986
+   }
+  },
+  {
+   "method": "execute",
+   "commitment": "f687de9d1859b263f809e4b6df09fac3a227cd0dcea2dba5bcfcdc776f271b96",
+   "report": {
+    "program": "view-public",
+    "multiplications": 0,
+    "seconds": 0.01,
+    "bytes": 1836986
+   }
+  },
+  {
+   "method": "execute",
+   "commitment": "f687de9d1859b263f809e4b6df09fac3a227cd0dcea2dba5bcfcdc776f271b96",
+   "report": {
+    "program": "view-public",
+    "multiplications": 0,
+    "seconds": 0.01,
+    "bytes": 1836986
+   }
+  },
+  {
+   "method": "partial",
+   "commitment": "30bf4555f6a974cddddc89ba4508163e7177b84735e67eb86e1dfd94e4834de2",
+   "report": {
+    "holder": "supplier-a",
+    "bytes": 919231
+   }
+  },
+  {
+   "method": "partial",
+   "commitment": "0f3288bc7b67245df7fced47dba7f31bbb28ac95a6c3294e9b0a1d5c50ed3a17",
+   "report": {
+    "holder": "supplier-b",
+    "bytes": 919231
+   }
+  },
+  {
+   "method": "partial",
+   "commitment": "92e9b70c89adc4d1b92a50fc9569dd7ba80a64fcb8b167e0c2d614852b9a59db",
+   "report": {
+    "holder": "client",
+    "bytes": 919231
+   }
+  },
+  {
+   "method": "fuse",
+   "values": [
+    1,
+    0,
+    0,
+    0,
+    0,
+    1,
+    1,
+    1,
+    1,
+    0,
+    1,
+    1,
+    0,
+    1,
+    1,
+    0,
+    0,
+    1
+   ]
+  },
+  {
+   "method": "fuse",
+   "values": [
+    1,
+    0,
+    0,
+    0,
+    0,
+    1,
+    0,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    0,
+    1,
+    0,
+    0,
+    1
+   ]
+  },
+  {
+   "method": "partial",
+   "commitment": "d6401d40b03f51114b662b94c51a84944d90c21f7a7b2dfed7e988c4d3d33047",
+   "report": {
+    "holder": "supplier-a",
+    "bytes": 919231
+   }
+  },
+  {
+   "method": "partial",
+   "commitment": "bcc0b1fb894701b6671eebd75174010431186bbf8c53012b2987a2ab48769e8d",
+   "report": {
+    "holder": "supplier-b",
+    "bytes": 919231
+   }
+  },
+  {
+   "method": "partial",
+   "commitment": "4bde772ce7bdabb178340a3c99885b2d883c288819433ef2ce4fee7b79afb821",
+   "report": {
+    "holder": "client",
+    "bytes": 919231
+   }
+  },
+  {
+   "method": "fuse",
+   "values": [
+    0
+   ]
+  },
+  {
+   "method": "partial",
+   "commitment": "a9d103390e1a3141ab46211672098a135fbec6ce175b85216860e7dec5b96bfc",
+   "report": {
+    "holder": "supplier-a",
+    "bytes": 919231
+   }
+  },
+  {
+   "method": "partial",
+   "commitment": "123293f0cdcfba2a82cee4c1feb7cce900f5cc8b49b6668bbbf2de8e9b8b8928",
+   "report": {
+    "holder": "supplier-b",
+    "bytes": 919231
+   }
+  },
+  {
+   "method": "partial",
+   "commitment": "00521c55dae0132b19722b8ef67d7e90f04d35e8296d609b5fa1e2a042ebe08d",
+   "report": {
+    "holder": "client",
+    "bytes": 919231
+   }
+  },
+  {
+   "method": "fuse",
+   "values": [
+    1
+   ]
+  },
+  {
+   "method": "partial",
+   "commitment": "866146bfe7f797f5c597936d8d5b70505a73e0ec0a7e0474545a191ee455c44f",
+   "report": {
+    "holder": "supplier-a",
+    "bytes": 919231
+   }
+  },
+  {
+   "method": "partial",
+   "commitment": "b7f6cb4c6a60ff7bdbdca00c80edc795df97733edff7914200409223d1801051",
+   "report": {
+    "holder": "supplier-b",
+    "bytes": 919231
+   }
+  },
+  {
+   "method": "partial",
+   "commitment": "586e3f3953fc8c6b41068b48992b6f264a13bcc5680bc83d6a9d4be9dc0c1132",
+   "report": {
+    "holder": "client",
+    "bytes": 919231
+   }
+  },
+  {
+   "method": "fuse",
+   "values": [
+    1
+   ]
+  },
+  {
+   "method": "partial",
+   "commitment": "af0fa9fd750257a0018c0c558dc175cf9e7ef52928912ca9b3a7c116596acf07",
+   "report": {
+    "holder": "supplier-a",
+    "bytes": 16545937
+   }
+  },
+  {
+   "method": "fuse",
+   "values": [
+    1,
+    0,
+    0,
+    1,
+    0,
+    0,
+    1,
+    1,
+    0,
+    1,
+    1,
+    0,
+    0,
+    0,
+    0,
+    0,
+    1,
+    1
+   ]
+  },
+  {
+   "method": "partial",
+   "commitment": "949ae50e3c367c3b35a01938a3fee6376d85aad73a21e506f8d6b9ca4f1a7770",
+   "report": {
+    "holder": "supplier-a",
+    "bytes": 16545937
+   }
+  },
+  {
+   "method": "partial",
+   "commitment": "9b26b58bde964dd6010e174f691e34cc8d59489386c10462df350a4110a168c9",
+   "report": {
+    "holder": "supplier-b",
+    "bytes": 16545937
+   }
+  },
+  {
+   "method": "partial",
+   "commitment": "695ac40b65a0b6f2baa3a18613890aa919fb01e612379dc90177db6ec4e5df85",
+   "report": {
+    "holder": "client",
+    "bytes": 16545937
+   }
+  },
+  {
+   "method": "fuse",
+   "values": [
+    1,
+    0,
+    0,
+    0,
+    0,
+    1,
+    1,
+    1,
+    1,
+    0,
+    1,
+    1,
+    0,
+    1,
+    1,
+    0,
+    0,
+    1
+   ]
+  },
+  {
+   "method": "partial",
+   "commitment": "029a83f91febf2cbf7357924573888d68eb8f85bedeb90c2033a7540007088bf",
+   "report": {
+    "holder": "supplier-a",
+    "bytes": 919231
+   }
+  },
+  {
+   "method": "partial",
+   "commitment": "49a67230f01368cfbf7164d4b25ec1e68d41e6f7ca59a715568c5c07603a8090",
+   "report": {
+    "holder": "supplier-a",
+    "bytes": 919231
+   }
+  },
+  {
+   "method": "partial",
+   "commitment": "da8357f8db7d891378fd28e4f74039f5b08c8467ecde68af48492d0ef53ef18e",
+   "report": {
+    "holder": "supplier-b",
+    "bytes": 919231
+   }
+  },
+  {
+   "method": "partial",
+   "commitment": "e1965d66aafc1ef84a9d5c28d217a4235230ed7f99b3eccf80bb947bf0dff0cd",
+   "report": {
+    "holder": "client",
+    "bytes": 919231
+   }
+  },
+  {
+   "method": "fuse",
+   "values": [
+    1
+   ]
+  },
+  {
+   "method": "ceremony",
+   "manifest": {
+    "fheif": "key-material/1",
+    "context": "0x6ba54c4546771658e4f0e63a1dbb3166b0cf50acc536227029a14713b5ad1396",
+    "jointPublicKey": "0xbd1397162af39ff010250f9d33607703907b266d8e5a20b6794aed67cf840e51",
+    "evaluationKey": "0x1bc646ae88050b261bac4fa4e919f8b138c72df4faef8c8545b9f0e2205a29c0"
+   }
+  },
+  {
+   "method": "encrypt",
+   "commitment": "f82e55c560f8dd8eba10ee71710467710089a3107d6ce1b006069da2ec33e049",
+   "report": {
+    "bytes": 29399261
+   }
+  },
+  {
+   "method": "partial",
+   "commitment": "f66b1f80c9ae01ce99342f5df9ecfd6c56504f6163629a9f1f080744a7a99380",
+   "report": {
+    "holder": "supplier-a",
+    "bytes": 14707501
+   }
+  },
+  {
+   "method": "partial",
+   "commitment": "d5b250695822277d54d6bd1c482db41c1b5252e4d779c3f19ed5efc0af7d287d",
+   "report": {
+    "holder": "supplier-b",
+    "bytes": 14707501
+   }
+  },
+  {
+   "method": "partial",
+   "commitment": "0cb4a943c9696b6e6217048b9ad1f37d85eb25473be9955f474736667580d03d",
+   "report": {
+    "holder": "client",
+    "bytes": 14707501
+   }
+  },
+  {
+   "method": "fuse",
+   "values": [
+    0,
+    1,
+    0,
+    0,
+    0,
+    1,
+    1,
+    0,
+    1,
+    1,
+    0,
+    0,
+    0,
+    0,
+    0,
+    1
+   ]
+  },
+  {
+   "method": "partial",
+   "commitment": "4f3a14d4d1322fbfcf4f3c1117fe431a5f68623276e78db2da99a11738e528f1",
+   "report": {
+    "holder": "supplier-a",
+    "bytes": 14707501
+   }
+  },
+  {
+   "method": "partial",
+   "commitment": "e5748821600ceb8dcac45b296399b15c97cdbf1111138e95bca3e5f3d3a32cb3",
+   "report": {
+    "holder": "client",
+    "bytes": 14707501
+   }
+  },
+  {
+   "method": "partial",
+   "commitment": "e18c0644ead475f5f21c9b72e160a553b962026f9e47a2cdc58d4ce124691e8a",
+   "report": {
+    "holder": "supplier-d",
+    "bytes": 14707501
+   }
+  },
+  {
+   "method": "fuse",
+   "values": [
+    1,
+    0,
+    0,
+    1,
+    1,
+    1,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    1,
+    1,
+    0,
+    0
+   ]
+  },
+  {
+   "method": "partial",
+   "commitment": "5a2fac75299f23127bc1d344c978c3f75241aabe9b572897bc222be44923cc2f",
+   "report": {
+    "holder": "supplier-a",
+    "bytes": 919231
+   }
+  },
+  {
+   "method": "partial",
+   "commitment": "f6c9dbd33ad65c23ae6b26cefbea26d4efdbcb3dba1828b3c13c4fdd653b1d4b",
+   "report": {
+    "holder": "supplier-b",
+    "bytes": 919231
+   }
+  },
+  {
+   "method": "partial",
+   "commitment": "406051d3e689cf0d1a9d8cb91b9028b9dbea558be9d416f3034ba92d2d7f5567",
+   "report": {
+    "holder": "client",
+    "bytes": 919231
+   }
+  },
+  {
+   "method": "fuse",
+   "values": [
+    1,
+    0,
+    0,
+    0,
+    0,
+    1,
+    1,
+    1,
+    1,
+    0,
+    1,
+    1,
+    0,
+    1,
+    1,
+    0,
+    0,
+    1
+   ]
+  },
+  {
+   "method": "encrypt",
+   "commitment": "58e81c06c77a0defbbf08012b0f3f0c4f50e6a1932d2d918c596c184f611a95b",
+   "report": {
+    "bytes": 29399261
+   }
+  },
+  {
+   "method": "encrypt",
+   "commitment": "77e08b615f56763f8a4073b5c63e0557714014736df07110b34bcd099e74268c",
+   "report": {
+    "bytes": 29399261
+   }
+  },
+  {
+   "method": "encrypt",
+   "commitment": "265fc4bd3ad7495497966364df03203c487c604f72a006454829a1a209e11385",
+   "report": {
+    "bytes": 29399261
+   }
+  },
+  {
+   "method": "execute",
+   "commitment": "b1af507c5624020fc0aabc37eacc755725b3b5227956d8f59cbb7a011b1c782a",
+   "report": {
+    "program": "best-quote",
+    "multiplications": 96,
+    "seconds": 3.68,
+    "bytes": 31236234
+   }
+  },
+  {
+   "method": "execute",
+   "commitment": "b1af507c5624020fc0aabc37eacc755725b3b5227956d8f59cbb7a011b1c782a",
+   "report": {
+    "program": "best-quote",
+    "multiplications": 96,
+    "seconds": 3.77,
+    "bytes": 31236234
+   }
+  },
+  {
+   "method": "execute",
+   "commitment": "320d84aa0a0baa352d055d1b5e5ba315df206ca7c7b4bf6af3e3ccb2f27e9f9b",
+   "report": {
+    "program": "cap-check",
+    "multiplications": 80,
+    "seconds": 3.14,
+    "bytes": 33073207
+   }
+  },
+  {
+   "method": "execute",
+   "commitment": "320d84aa0a0baa352d055d1b5e5ba315df206ca7c7b4bf6af3e3ccb2f27e9f9b",
+   "report": {
+    "program": "cap-check",
+    "multiplications": 80,
+    "seconds": 3.32,
+    "bytes": 33073207
+   }
+  },
+  {
+   "method": "execute",
+   "commitment": "ce410d48aa55fa14766190602dedb0b4750d4696c10b20e1cedf5aefe59be908",
+   "report": {
+    "program": "view-client",
+    "multiplications": 17,
+    "seconds": 0.82,
+    "bytes": 1836986
+   }
+  },
+  {
+   "method": "execute",
+   "commitment": "ce410d48aa55fa14766190602dedb0b4750d4696c10b20e1cedf5aefe59be908",
+   "report": {
+    "program": "view-client",
+    "multiplications": 17,
+    "seconds": 0.8,
+    "bytes": 1836986
+   }
+  },
+  {
+   "method": "partial",
+   "commitment": "d98268ac83ec80c25079690ef58d688418b8eb82f685fdfb0e2faaf4f247f09a",
+   "report": {
+    "holder": "supplier-a",
+    "bytes": 919231
+   }
+  },
+  {
+   "method": "partial",
+   "commitment": "891887babec00c3a8648cf266ea9a9875e4a9640ac25564a0c05eb85b311f702",
+   "report": {
+    "holder": "client",
+    "bytes": 919231
+   }
+  },
+  {
+   "method": "partial",
+   "commitment": "d670adafed6ae2d52959f3137877879cf53ccb6ba24768bcdefa49957a59557a",
+   "report": {
+    "holder": "supplier-d",
+    "bytes": 919231
+   }
+  },
+  {
+   "method": "fuse",
+   "values": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ]
+  }
+ ]
+}

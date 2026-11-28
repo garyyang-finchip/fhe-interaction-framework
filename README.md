@@ -8,10 +8,10 @@ FHE-IF fixes how the objects of such an interaction are identified, bound to eac
 
 | | |
 | --- | --- |
-| Status | Draft, version 0.1.0 |
+| Status | Draft, version 0.1.1 |
 | Specification | [ERCS/erc-9999.md](ERCS/erc-9999.md). No number is assigned yet; 9999 is a placeholder |
-| Pull request | Not opened yet; see [docs/filing-runbook.md](docs/filing-runbook.md) |
-| Discussion | Not opened yet; text in [docs/magicians-post.md](docs/magicians-post.md) |
+| Pull request | [ethereum/ERCs#2239](https://github.com/ethereum/ERCs/pull/2239) |
+| Discussion | [Ethereum Magicians, topic 30542](https://ethereum-magicians.org/t/draft-erc-fhe-interaction-framework-fhe-if/30542) |
 | Requires | ERC-165, EIP-712, ERC-1271 |
 | Author | Gary Yang ([@garyyang-finchip](https://github.com/garyyang-finchip)) |
 | License | CC0-1.0 |

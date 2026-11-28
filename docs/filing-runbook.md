@@ -1,14 +1,14 @@
 # Filing with the ERCs repository
 
-The specification is to be filed with `ethereum/ERCs` as a new draft. Until an editor assigns its number it carries the placeholder 9999.
+The specification is filed with `ethereum/ERCs` as a new draft. Until an editor assigns its number it carries the placeholder 9999.
 
 | | |
 | --- | --- |
 | Title | FHE Interaction Framework |
 | Short name | FHE-IF |
 | Requires | 165, 712, 1271 |
-| Discussion | To be opened on Ethereum Magicians, category ERCs, before the pull request |
-| Pull request | To be opened from the branch `add-erc-fhe-interaction` of the fork `garyyang-finchip/ERCs`, as `Add ERC: FHE Interaction Framework` |
+| Discussion | [Ethereum Magicians, topic 30542](https://ethereum-magicians.org/t/draft-erc-fhe-interaction-framework-fhe-if/30542), opened on 2026-11-28 |
+| Pull request | [ethereum/ERCs#2239](https://github.com/ethereum/ERCs/pull/2239), `Add ERC: FHE Interaction Framework`, opened on 2026-11-28 from the branch `add-erc-fhe-interaction` of the fork `garyyang-finchip/ERCs` |
 
 ## What is filed
 
@@ -34,9 +34,11 @@ The specification passes the ERCs validator (eipw with the configuration of the 
 
 ## Order of steps
 
+Steps 1 to 7 were carried out on 2026-11-28. The link of the topic was put on the `discussions-to` line, in this repository and in the branch, and into the description of the pull request, after the pull request was opened; the pull request link was then added to the first post of the topic.
+
 1. **Repository.** Create `github.com/garyyang-finchip/fhe-interaction-framework` and upload this package. It has no dotfiles in subdirectories; the one dotfile is `.gitignore` at the root. Shell and Python scripts are run as `bash scripts/<name>.sh` and `python3 <path>.py`, so they need no executable bit.
 2. **Discussion topic.** Open the topic on Ethereum Magicians in the category ERCs with the title and text of [magicians-post.md](magicians-post.md).
-3. **Discussion link.** The `discussions-to` line of the specification ends in the placeholder `/00000`. Run `python3 scripts/make-filing-package.py --discussions-to <link of the topic>`: it puts the link on that line of `ERCS/erc-9999.md` in this repository and writes the package with it. Commit the changed specification. Replacing `00000` on that line by hand, in the repository and in the package, gives the same result.
+3. **Discussion link.** Until the topic exists, the `discussions-to` line of the specification ends in the placeholder `/00000`. `python3 scripts/make-filing-package.py --discussions-to <link of the topic>` puts the link on that line of `ERCS/erc-9999.md` in this repository and writes the package with it. Replacing `00000` on that line by hand, in the repository and in the branch, gives the same result.
 4. **Branch, from upstream.** The branch is cut from `ethereum/ERCs` `master`, not from the `master` of the fork, and the fork's `master` is left as it is:
     1. Open `https://github.com/ethereum/ERCs/tree/master/ERCS`, choose Add file, Create new file.
     2. Name the file `erc-9999.md` (the path shown has to read `ERCs/ERCS/erc-9999.md`) and paste the content of `ercs-pr-package/ERCS/erc-9999.md`.

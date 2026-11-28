@@ -1,6 +1,8 @@
 # Ethereum Magicians first post
 
-Not posted yet. The topic is opened before the pull request, and its link goes on the `discussions-to` line of the specification.
+Posted on 2026-11-28 as topic 30542:
+
+https://ethereum-magicians.org/t/draft-erc-fhe-interaction-framework-fhe-if/30542
 
 Category: ERCs
 
@@ -10,7 +12,7 @@ Title:
 Draft ERC: FHE Interaction Framework (FHE-IF)
 ```
 
-Body, everything below the line. The pull request link is added to the Reference implementation section once the pull request exists.
+Body, everything below the line. It is the text of the first post with the pull request link added at the end of the Reference implementation section on 2026-11-29.
 
 ---
 
@@ -75,6 +77,10 @@ https://github.com/garyyang-finchip/fhe-interaction-framework
 - One case run end to end against the contracts, 146 transactions and 78 checks: two suppliers submit encrypted quotes and a client an encrypted cap; an executor finds the lower quote, checks it against the cap and derives one view per audience in three rounds with no decryption in between; a second account re-executes every round; each audience receives its own view from the three holders. The run continues through refusals, a release stopped by a revocation between two attestations, expiry, a pause, a policy update with requests in flight, and a change of key epoch after a supplier leaves.
 
 The record of that run states what it does not show: all roles were processes on one machine, inputs were not proven well formed, partial decryptions were not proven correct, and no conversion between key epochs was performed.
+
+Pull request:
+
+https://github.com/ethereum/ERCs/pull/2239
 
 ## Open questions
 

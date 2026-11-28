@@ -1,5 +1,13 @@
 # Changelog
 
+## 0.1.1 (2026-11-29)
+
+Filed.
+
+- Discussion topic opened on Ethereum Magicians as topic 30542. Its link is on the `discussions-to` line of the specification, which is the only change to the specification.
+- Pull request ethereum/ERCs#2239, `Add ERC: FHE Interaction Framework`, from the branch `add-erc-fhe-interaction` of the fork.
+- README, filing runbook and the text of the discussion topic carry both links.
+
 ## 0.1.0 (2026-11-28)
 
 First version.

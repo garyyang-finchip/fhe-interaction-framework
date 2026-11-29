@@ -8,10 +8,11 @@ FHE-IF fixes how the objects of such an interaction are identified, bound to eac
 
 | | |
 | --- | --- |
-| Status | Draft, version 0.1.4 |
+| Status | Draft, version 0.1.5 |
 | Specification | [ERCS/erc-8525.md](ERCS/erc-8525.md), ERC-8525 |
 | Pull request | [ethereum/ERCs#2239](https://github.com/ethereum/ERCs/pull/2239) |
 | Discussion | [Ethereum Magicians, topic 30542](https://ethereum-magicians.org/t/erc-8525-fhe-interaction-framework-fhe-if/30542) |
+| Sepolia | `FHEIFRegistry` 0xD88620Cba11BEf4DBA65C3fa7Cb81E7753AC8B8b, `FHEIFLedger` 0x3b625A50134b77bF9C22FF09e7089659fDC06841, `FHEIFGrantAuthorizer` 0x3b626279BEf96Ad34F2E0Ad1b85192679fe8f6C7; see [docs/sepolia-evidence.md](docs/sepolia-evidence.md) |
 | Requires | ERC-165, EIP-712, ERC-1271 |
 | Author | Gary Yang ([@garyyang-finchip](https://github.com/garyyang-finchip)) |
 | License | CC0-1.0 |
@@ -47,7 +48,7 @@ Out of scope: encryption schemes and parameters, key generation and resharing pr
 | `tools/` | Vector generation, written from the specification without the Solidity code |
 | `scripts/` | Library setup, evidence runs, filing package builder |
 | `deployments/` | Records of evidence runs |
-| `docs/` | Decision log, record of the local run, filing and Sepolia runbooks, text of the discussion topic |
+| `docs/` | Decision log, records of the local and Sepolia runs, filing and Sepolia runbooks, text of the discussion topic |
 
 ## What the reference implementation covers
 
@@ -97,11 +98,11 @@ Two suppliers each submit a quote and a client submits a cap, all encrypted as 1
 
 The case goes on through the refusals and changes the specification describes: a request for somebody else's view, a replayed request, a view asked for under another view, a wrong policy version, key context or key epoch, a second scope reaching for the objects of the first, a foreign signature; a release that needs two approvals and is stopped by a revocation between two attestations; expiry; a paused scope; a new policy version that strands what was in flight; and a supplier that leaves, after which a new key epoch is generated without it.
 
-It is run end to end by `backend/loop.py`. The record of the local run is [deployments/anvil/evidence.json](deployments/anvil/evidence.json), described in [docs/local-evidence.md](docs/local-evidence.md): 78 checks, 146 transactions, 87 role processes.
+It is run end to end by `backend/loop.py`. The record of the local run is [deployments/anvil/evidence.json](deployments/anvil/evidence.json), described in [docs/local-evidence.md](docs/local-evidence.md): 78 checks, 146 transactions, 87 role processes. The same case was replayed on Sepolia on 2026-11-29: 77 checks, 146 transactions; see [docs/sepolia-evidence.md](docs/sepolia-evidence.md).
 
 ## Gas
 
-Measured on a local node with the gas rules in force before state creation was repriced (EIP-8037, which Sepolia has used since October 2026). Under that pricing deployments cost about six times more and other transactions two to three times more; the evidence run takes its limits from the node.
+Measured on a local node with the gas rules in force before state creation was repriced (EIP-8037, which Sepolia has used since October 2026). On Sepolia the three deployments used 7.09 times and the other transactions 3.24 times the gas below, 157,915,978 for the whole case; see [docs/sepolia-evidence.md](docs/sepolia-evidence.md). The evidence run takes its limits from the node.
 
 | Operation | Gas |
 | --- | --- |
@@ -129,12 +130,21 @@ Measured on a local node with the gas rules in force before state creation was r
 
 ## Deployments
 
-None yet. The Sepolia run replays the recorded steps of the local run against freshly deployed contracts; how it is made is in [docs/sepolia-runbook.md](docs/sepolia-runbook.md).
+Sepolia, chain id 11155111, deployed on 2026-11-29 by `0xd117239736c622C966AF3a99aA5643C7d100155F`:
+
+| Contract | Address |
+| --- | --- |
+| `FHEIFRegistry` | [0xD88620Cba11BEf4DBA65C3fa7Cb81E7753AC8B8b](https://eth-sepolia.blockscout.com/address/0xD88620Cba11BEf4DBA65C3fa7Cb81E7753AC8B8b) |
+| `FHEIFLedger` | [0x3b625A50134b77bF9C22FF09e7089659fDC06841](https://eth-sepolia.blockscout.com/address/0x3b625A50134b77bF9C22FF09e7089659fDC06841) |
+| `FHEIFGrantAuthorizer` | [0x3b626279BEf96Ad34F2E0Ad1b85192679fe8f6C7](https://eth-sepolia.blockscout.com/address/0x3b626279BEf96Ad34F2E0Ad1b85192679fe8f6C7) |
+
+The matching case was run against them as a replay of the recorded steps of the local run: 77 of 77 checks, 146 transactions in blocks 12235135 to 12235300. Nothing was computed during that run. Record in [deployments/sepolia/evidence.json](deployments/sepolia/evidence.json), account in [docs/sepolia-evidence.md](docs/sepolia-evidence.md), method in [docs/sepolia-runbook.md](docs/sepolia-runbook.md).
 
 ## Documents
 
 - [docs/decision-log.md](docs/decision-log.md): the design decisions behind the specification
 - [docs/local-evidence.md](docs/local-evidence.md): the local run of the matching case, what it shows and what it does not
+- [docs/sepolia-evidence.md](docs/sepolia-evidence.md): the run on Sepolia, its addresses, phases and cost
 - [docs/filing-runbook.md](docs/filing-runbook.md): how the specification is filed with the ERCs repository
 - [docs/sepolia-runbook.md](docs/sepolia-runbook.md): how the on-chain evidence run is made
 - [docs/magicians-post.md](docs/magicians-post.md): text of the discussion topic

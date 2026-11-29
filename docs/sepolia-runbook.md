@@ -115,6 +115,8 @@ bash scripts/evidence-run.sh rehearsal     # about thirteen minutes, with real w
 
 ## After the run
 
-1. The record is committed as `deployments/sepolia/evidence.json`, with an account of the run in `docs/sepolia-evidence.md`.
+The run was made on 2026-11-29; its account is [sepolia-evidence.md](sepolia-evidence.md).
+
+1. The record is committed as `deployments/sepolia/evidence.json` and the documents of the run as `deployments/sepolia/documents/`, with an account of the run in `docs/sepolia-evidence.md`.
 2. The README deployments table and the discussion topic are updated with the addresses.
 3. Optional: verify the contracts on a block explorer. The compiler settings are in `foundry.toml` (solc 0.8.28, optimizer 200 runs, `via_ir`, EVM version cancun, no metadata hash).

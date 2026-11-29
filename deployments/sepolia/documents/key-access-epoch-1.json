@@ -1,0 +1,12 @@
+{
+  "fheif": "key-access/1",
+  "structure": "threshold",
+  "shares": "additive",
+  "threshold": 3,
+  "holders": [
+    "0x35C5862cef0DeD963f0AbA4B5c463Ec6c7891dA5",
+    "0x6DB0813fDA440A4F91CB6DE09a566b8Db90f908D",
+    "0x73a06873Fe04Df9b320Daae4B67B3F98758c4787"
+  ],
+  "lead": "0x35C5862cef0DeD963f0AbA4B5c463Ec6c7891dA5"
+}

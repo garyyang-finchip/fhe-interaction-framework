@@ -1,0 +1,1853 @@
+{
+  "fheif": "evidence/1",
+  "run": "20261129-sepolia",
+  "chainId": 11155111,
+  "backend": "RECORDED: the steps of an earlier run are replayed and nothing is computed in this run",
+  "recordedFrom": {
+    "run": "20261128-local",
+    "backend": "OpenFHE threshold BFV over bits",
+    "bits": 16,
+    "gasUsed": 38829148
+  },
+  "bits": 16,
+  "contracts": {
+    "registry": "0xD88620Cba11BEf4DBA65C3fa7Cb81E7753AC8B8b",
+    "ledger": "0x3b625A50134b77bF9C22FF09e7089659fDC06841",
+    "authorizer": "0x3b626279BEf96Ad34F2E0Ad1b85192679fe8f6C7"
+  },
+  "accounts": {
+    "controller": "0xd117239736c622C966AF3a99aA5643C7d100155F",
+    "key-admin": "0x5b414d0E10c2084276a52748bbDe8B695D285Fd0",
+    "supplier-a": "0x35C5862cef0DeD963f0AbA4B5c463Ec6c7891dA5",
+    "supplier-b": "0x6DB0813fDA440A4F91CB6DE09a566b8Db90f908D",
+    "client": "0x73a06873Fe04Df9b320Daae4B67B3F98758c4787",
+    "supplier-d": "0xFf8027340566843B54841C93A98FFFFCE94Bb9Fb",
+    "executor": "0x41Ef40a3F67C74322826f1Ec9cC32f28D7f126d9",
+    "verifier": "0x596fd166FFdad675F8a1CFD466313B60870AE4d2",
+    "auditor": "0xa2424d9Fe011Da9cE9E568468334Bc3B3557b21E",
+    "relayer": "0x102436552a2568567c0F1dF17aCb7A241FB0Ec2f"
+  },
+  "identifiers": {
+    "profile": "0xbd21b30e43074b9d7df03ec5eadb24075ca1c4377b522cebdabfcb49d24e2bd8",
+    "keyContext": "0x37929ae5878954f1c97013f80dea68a5cb971c63c1e5527637c9a6296aa8c2b0",
+    "scope": "0x2a893da867ab7d9c0b82d09e730b9e9162b9a9f7fc4dcc378781f71dbc41a8c4",
+    "views": {
+      "client": "0x1580a1378520ec8dbe59cde342200c27263884041d895b81ec4e3356e3357417",
+      "supplier-a": "0xfdde1d4e26d07bebf18ff7d9b65d3850d750bb9688ec752c657c650404ef1ea2",
+      "supplier-b": "0x9b6c569a9a97d3f454a010e645a8849cdedcd3cbc8d1c898a4565ddd045aa664",
+      "public": "0xd8ac31837b249bc484db110d359a1e28ec304aed639611ff5169dfd7dd3f1111",
+      "audit": "0x6fa13ae25c23aae0129b55c5275ef49b43ef3c8a3b20dc624f460126d31a09a3"
+    },
+    "programs": {
+      "best-quote": "0x6bb5f4a885175d5aa9b5eaffdfed8d19908e36768c52b3df1fc53a64b4d022b3",
+      "cap-check": "0x60ff933a43a378c6f49d21f1d98c649eea5324559f3a0a14284d4ebb0b45397a",
+      "view-client": "0x863e95e727af36908f2a262ba35da378e8ff41a2e996c614c78892a2c6719e82",
+      "view-supplier-a": "0xc291c9fba43d4b7698fb6c136aa38dbe6a6acc3a5d9452545b73a3967acbcd7e",
+      "view-supplier-b": "0x57b9ca700846bc7093460e0e9ffdd1cb41d443ecf0b7150c9f11cf12f4a7d164",
+      "view-public": "0xf385faa4ed4cfae4e3f002de11e430ba8979d1f211e258d6c5f2dd854d065e05"
+    },
+    "objects": {
+      "quote-a": {
+        "id": "0x971e0cac049216ee1ba50eb971deeeaaed64b1db662efa40385ffddc3425de91",
+        "commitment": "0x5047f4b3949a39bddb3f98b087a3fa75ea8a94a8eeec6229adf33bf34f069e66",
+        "keyEpoch": 1
+      },
+      "quote-b": {
+        "id": "0xfc91383ca96afef59deedb80d90a954a7765b2862230a82f5a0042aa791144c4",
+        "commitment": "0x63eaa89d8a7dca4051ba9a6208497eaeaa1f38e935b470ddf54e13e799fcc087",
+        "keyEpoch": 1
+      },
+      "cap": {
+        "id": "0x0aa7c18c71bf8e0cf8dfe4a806c429d48b821118bdcda522814f19d593607d39",
+        "commitment": "0x26a78a4557b63c054ce737219ea4571c100d07068d53df8f531adc601b248e1f",
+        "keyEpoch": 1
+      },
+      "state-1": {
+        "id": "0x42a123f04e1e8d2d06001e3696f4ea83d06d1f12f36120a75274962c4aaa31f5",
+        "commitment": "0xe2a6fb6a8eaac78c34a36ab6ea6bc847e4d7a8eaf4ad37bd4e50188308ad02a9",
+        "keyEpoch": 1
+      },
+      "state-2": {
+        "id": "0x05091916b9292cbfd7a8864339a4df0dd8322be0b7bdab1fed6d0d5d1b642940",
+        "commitment": "0x35faacf8eece7deccd361740b1320c0eaaf5c8f6e739033a02dd8e7079517a6e",
+        "keyEpoch": 1
+      },
+      "view-client": {
+        "id": "0xef93b99935f17a8b31cfb07ee87e6c26b1ac38f2c58ac9d8a52aff116e68fa58",
+        "commitment": "0xba2d71311b12299ea8e4e50919383ba15299c5787410634152c54ddc9633b005",
+        "keyEpoch": 1
+      },
+      "view-supplier-a": {
+        "id": "0x5a0b897e4a437035d04551001f641b6c3edb73adad725af3baf452f1cd8ff280",
+        "commitment": "0x43ee158e6c258d09b26744138c3475e27086e7574a68f2e5a697ceffa1fdb4cd",
+        "keyEpoch": 1
+      },
+      "view-supplier-b": {
+        "id": "0x545ddae3ce9757f9fc39c48af333ac7968db0297f87c273c234dd68a522ec7db",
+        "commitment": "0x1669d761c83b95a566f97904ade6975f10f4e521e8ab307389137ac771ebe13d",
+        "keyEpoch": 1
+      },
+      "view-public": {
+        "id": "0x672b47731edabd333008d1ef5506e88261eda5c887d78540832c4f83b67f091f",
+        "commitment": "0xf687de9d1859b263f809e4b6df09fac3a227cd0dcea2dba5bcfcdc776f271b96",
+        "keyEpoch": 1
+      },
+      "quote-a-2": {
+        "id": "0xf965c3583b79ea7de710c341b5840605fce8611c411f2db4e9b465e6ad3710ce",
+        "commitment": "0x58e81c06c77a0defbbf08012b0f3f0c4f50e6a1932d2d918c596c184f611a95b",
+        "keyEpoch": 2
+      },
+      "quote-d-2": {
+        "id": "0xb401ccf05004257a7fa04ec2304640dec03d6672b8b7a8b39b1d50ab7a84f31e",
+        "commitment": "0x77e08b615f56763f8a4073b5c63e0557714014736df07110b34bcd099e74268c",
+        "keyEpoch": 2
+      },
+      "cap-2": {
+        "id": "0x4374a697224acf541771e684964e4e0c2fd4bbe416f80f8448be66401caaa0c0",
+        "commitment": "0x265fc4bd3ad7495497966364df03203c487c604f72a006454829a1a209e11385",
+        "keyEpoch": 2
+      },
+      "state-1-2": {
+        "id": "0x47d46e6b17dec0a90532cd131adaee8662a77ce07ef1022f4459dc1c2166c72c",
+        "commitment": "0xb1af507c5624020fc0aabc37eacc755725b3b5227956d8f59cbb7a011b1c782a",
+        "keyEpoch": 2
+      },
+      "state-2-2": {
+        "id": "0xf5e4cd49269b752185573fb6f5b01b836fbe84d8ffc5835904ce838e276153a8",
+        "commitment": "0x320d84aa0a0baa352d055d1b5e5ba315df206ca7c7b4bf6af3e3ccb2f27e9f9b",
+        "keyEpoch": 2
+      },
+      "view-client-2": {
+        "id": "0xa00aba5f8caeb6d8c934ebc364527989804ca5f00e8bed95d7a0323274919135",
+        "commitment": "0xce410d48aa55fa14766190602dedb0b4750d4696c10b20e1cedf5aefe59be908",
+        "keyEpoch": 2
+      }
+    }
+  },
+  "checks": [
+    {
+      "check": "ledger reads the deployed registry",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "profile identifier binds descriptor and evaluation class",
+      "passed": true,
+      "detail": "fheif.evaluation.homomorphic"
+    },
+    {
+      "check": "key epoch 1 is active with every holder in the quorum",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "the controller of the key context holds no share",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "the executor holds no share",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "view client is defined under its derived identifier",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "view supplier-a is defined under its derived identifier",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "view supplier-b is defined under its derived identifier",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "view public is defined under its derived identifier",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "view audit is defined under its derived identifier",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "input quote-a is an accepted object under its derived identifier",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "input quote-b is an accepted object under its derived identifier",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "input cap is an accepted object under its derived identifier",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "typed-data digest computed off the ledger equals the operation identifier",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "best-quote: re-execution by another account gives the identical object",
+      "passed": true,
+      "detail": "96 multiplications"
+    },
+    {
+      "check": "cap-check: re-execution by another account gives the identical object",
+      "passed": true,
+      "detail": "80 multiplications"
+    },
+    {
+      "check": "view-client: re-execution by another account gives the identical object",
+      "passed": true,
+      "detail": "17 multiplications"
+    },
+    {
+      "check": "view-supplier-a: re-execution by another account gives the identical object",
+      "passed": true,
+      "detail": "1 multiplications"
+    },
+    {
+      "check": "view-supplier-b: re-execution by another account gives the identical object",
+      "passed": true,
+      "detail": "1 multiplications"
+    },
+    {
+      "check": "view-public: re-execution by another account gives the identical object",
+      "passed": true,
+      "detail": "0 multiplications"
+    },
+    {
+      "check": "three rounds ran with no disclosure requested in between",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "typed-data digest computed off the ledger equals the disclosure identifier",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "client view decrypts to what the program gives on the plain inputs",
+      "passed": true,
+      "detail": "[1, 0, 0, 0, 0, 1, 1, 1, 1, 0, 1, 1, 0, 1, 1, 0, 0, 1]"
+    },
+    {
+      "check": "two of three contributions do not give the plaintext",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "supplier-a view decrypts to what the program gives on the plain inputs",
+      "passed": true,
+      "detail": "[0]"
+    },
+    {
+      "check": "supplier-b view decrypts to what the program gives on the plain inputs",
+      "passed": true,
+      "detail": "[1]"
+    },
+    {
+      "check": "public view decrypts to what the program gives on the plain inputs",
+      "passed": true,
+      "detail": "[1]"
+    },
+    {
+      "check": "a supplier asks for the client view",
+      "passed": true,
+      "detail": "NotAuthorized"
+    },
+    {
+      "check": "a used request is replayed",
+      "passed": true,
+      "detail": "RequestAlreadyUsed"
+    },
+    {
+      "check": "the client view object is asked for under the public view",
+      "passed": true,
+      "detail": "ViewMismatch"
+    },
+    {
+      "check": "the whole state is asked for under the client view",
+      "passed": true,
+      "detail": "ViewMismatch"
+    },
+    {
+      "check": "a request names a policy version that is not in force",
+      "passed": true,
+      "detail": "PolicyVersionMismatch"
+    },
+    {
+      "check": "a request names another key epoch than the object's",
+      "passed": true,
+      "detail": "KeyContextMismatch"
+    },
+    {
+      "check": "a request names another key context than the object's",
+      "passed": true,
+      "detail": "KeyContextMismatch"
+    },
+    {
+      "check": "another scope asks for an object of this scope",
+      "passed": true,
+      "detail": "ObjectScopeMismatch"
+    },
+    {
+      "check": "another scope asks to compute on an object of this scope",
+      "passed": true,
+      "detail": "ObjectScopeMismatch"
+    },
+    {
+      "check": "a request carries the signature of another account",
+      "passed": true,
+      "detail": "InvalidSignature"
+    },
+    {
+      "check": "the executor asks for the client view",
+      "passed": true,
+      "detail": "NotAuthorized"
+    },
+    {
+      "check": "the audit release waits for its approvals",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "a holder cannot attest before the approvals",
+      "passed": true,
+      "detail": "InvalidState"
+    },
+    {
+      "check": "two approvals authorize the audit release",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "after the revocation the next holder's attestation is refused",
+      "passed": true,
+      "detail": "NotReleasable(not-authorized)"
+    },
+    {
+      "check": "the next holder asks the ledger and withholds its contribution",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "one contribution of three gives the auditor no plaintext",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "the stopped release ends refused and is never released",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "the auditor receives the state as it is",
+      "passed": true,
+      "detail": "[1, 0, 0, 0, 0, 1, 1, 1, 1, 0, 1, 1, 0, 1, 1, 0, 0, 1]"
+    },
+    {
+      "check": "after the window the next holder's attestation is refused",
+      "passed": true,
+      "detail": "NotReleasable(expired)"
+    },
+    {
+      "check": "the request ends expired",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "while paused a holder's attestation is refused",
+      "passed": true,
+      "detail": "NotReleasable(scope-paused)"
+    },
+    {
+      "check": "while paused no input is accepted",
+      "passed": true,
+      "detail": "ScopeNotActive"
+    },
+    {
+      "check": "a pause is no ground to close the request",
+      "passed": true,
+      "detail": "StillReleasable"
+    },
+    {
+      "check": "after the resume the same request is released",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "policy version 2 is in force",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "the operation admitted under version 1 can no longer take a result",
+      "passed": true,
+      "detail": "PolicyVersionMismatch"
+    },
+    {
+      "check": "the stranded operation ends expired",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "the release requested under version 1 can no longer proceed",
+      "passed": true,
+      "detail": "NotReleasable(policy-superseded)"
+    },
+    {
+      "check": "the stranded release ends refused",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "epoch 1 is retired and epoch 2 is active with other key material",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "supplier B is a holder of epoch 1 and not of epoch 2",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "nothing new is accepted under the retired epoch",
+      "passed": true,
+      "detail": "EpochNotUsable"
+    },
+    {
+      "check": "supplier B submits nothing any more",
+      "passed": true,
+      "detail": "NotAuthorized"
+    },
+    {
+      "check": "all three shares of epoch 1 together do not open an object of epoch 2",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "the shares of epoch 2 open it",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "a holder of epoch 2 only cannot attest for an object of epoch 1",
+      "passed": true,
+      "detail": "NotKeyHolder"
+    },
+    {
+      "check": "an object of epoch 1 is released by the holders of epoch 1, supplier B among them",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "input quote-a-2 is an accepted object under its derived identifier",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "input quote-d-2 is an accepted object under its derived identifier",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "input cap-2 is an accepted object under its derived identifier",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "best-quote: re-execution by another account gives the identical object",
+      "passed": true,
+      "detail": "96 multiplications"
+    },
+    {
+      "check": "cap-check: re-execution by another account gives the identical object",
+      "passed": true,
+      "detail": "80 multiplications"
+    },
+    {
+      "check": "view-client: re-execution by another account gives the identical object",
+      "passed": true,
+      "detail": "17 multiplications"
+    },
+    {
+      "check": "objects of two epochs are not computed on together",
+      "passed": true,
+      "detail": "KeyContextMismatch"
+    },
+    {
+      "check": "supplier B cannot attest for an object of epoch 2",
+      "passed": true,
+      "detail": "NotKeyHolder"
+    },
+    {
+      "check": "the epoch 2 round ends in no deal and the client view shows nothing else",
+      "passed": true,
+      "detail": "[0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]"
+    },
+    {
+      "check": "after the revocation no object of epoch 1 is released",
+      "passed": true,
+      "detail": "EpochNotUsable"
+    },
+    {
+      "check": "the commitment opens with its salt and with no other",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "an account without the capability anchors nothing",
+      "passed": true,
+      "detail": "NotAuthorized"
+    }
+  ],
+  "summary": {
+    "checks": 77,
+    "passed": 77,
+    "transactions": 146,
+    "gasUsed": 157915978,
+    "feeWei": "31583197352797442",
+    "firstBlock": 12235135,
+    "lastBlock": 12235300,
+    "processes": 0,
+    "seconds": 2394
+  },
+  "scopeOfTheEvidence": {
+    "shows": [
+      "the ledger admitted, refused, authorized and released exactly as the specification states, on this chain",
+      "the commitments on this ledger are those of the objects of the recorded run"
+    ],
+    "doesNotShow": [
+      "any computation, encryption or decryption in this run: every such step was replayed from the recorded run",
+      "that a holder contributed after its attestation on this ledger: contributions are those of the recorded run",
+      "what the recorded run itself does not show; see its own evidence"
+    ],
+    "roleProcesses": []
+  },
+  "transactions": [
+    {
+      "label": "deploy FHEIFRegistry",
+      "role": "controller",
+      "hash": "0xc61164533d4dbde0d4cb236be716eb97dd8387b9d8f85aa09d915765c67093e0",
+      "block": 12235135,
+      "gasUsed": 13944208,
+      "feeWei": "2788841739442080"
+    },
+    {
+      "label": "deploy FHEIFLedger",
+      "role": "controller",
+      "hash": "0x8ffa94b9117c395b0d1b98790250ae7208ea2eea0c8bab45d964499f07fb258f",
+      "block": 12235136,
+      "gasUsed": 34751833,
+      "feeWei": "6950366947518330"
+    },
+    {
+      "label": "deploy FHEIFGrantAuthorizer",
+      "role": "controller",
+      "hash": "0x91e2e6fe40e4a889030f23775044ac66582f1317bb16508bafd4d8cfb08105f5",
+      "block": 12235137,
+      "gasUsed": 10203737,
+      "feeWei": "2040747502037370"
+    },
+    {
+      "label": "register profile",
+      "role": "controller",
+      "hash": "0xeb8a947d72a9ec5e00b082448ef390757f5c8acef10eff188554f28fa49b9594",
+      "block": 12235138,
+      "gasUsed": 351274,
+      "feeWei": "70254803512740"
+    },
+    {
+      "label": "create key context",
+      "role": "key-admin",
+      "hash": "0xc14c48dceef500cacab637ea23945c097282c0f1ea97d63d9c4223cf40e5774c",
+      "block": 12235139,
+      "gasUsed": 1137103,
+      "feeWei": "227420611371030"
+    },
+    {
+      "label": "create scope",
+      "role": "controller",
+      "hash": "0x9471d901fc4634478ed5f948944bfb4bf576aa2b8f1454ee3ab4c8ea670f93f6",
+      "block": 12235140,
+      "gasUsed": 687683,
+      "feeWei": "137536606876830"
+    },
+    {
+      "label": "admit key context",
+      "role": "controller",
+      "hash": "0x83a5ec1330cdf88c39bbeac0315b8578015d50971d05a86155b6c56541dd0fc2",
+      "block": 12235141,
+      "gasUsed": 132992,
+      "feeWei": "26598401329920"
+    },
+    {
+      "label": "define view client",
+      "role": "controller",
+      "hash": "0x4b4bccdc02b68e4408fba755d353a0c58ba872afd8e909da1f074ff90d4d770b",
+      "block": 12235142,
+      "gasUsed": 800263,
+      "feeWei": "160052608002630"
+    },
+    {
+      "label": "define view supplier-a",
+      "role": "controller",
+      "hash": "0xd6c2e519dd2d4503d7807dd54513eaf8ea1229a6cf32b615e8705140be650668",
+      "block": 12235143,
+      "gasUsed": 800251,
+      "feeWei": "160050208002510"
+    },
+    {
+      "label": "define view supplier-b",
+      "role": "controller",
+      "hash": "0x30f3bf79e910d5ad13a2dcb925e553ca40b7f830d9b31a7cac128318804dab87",
+      "block": 12235144,
+      "gasUsed": 800263,
+      "feeWei": "160052608002630"
+    },
+    {
+      "label": "define view public",
+      "role": "controller",
+      "hash": "0xa8a7b73ca472d6675859e617230b5da171d3c5800ce52f9d71951560419676c5",
+      "block": 12235145,
+      "gasUsed": 800263,
+      "feeWei": "160052608002630"
+    },
+    {
+      "label": "define view audit",
+      "role": "controller",
+      "hash": "0x87a033de3abd05804ef3fd9e0035f1c2ce0177627ea9035561e9c26e0db07c61",
+      "block": 12235146,
+      "gasUsed": 800263,
+      "feeWei": "160052608002630"
+    },
+    {
+      "label": "grant submit-input to supplier-a",
+      "role": "controller",
+      "hash": "0x8c4ed7fc1703f4914975a82258ad771caa1583fcad4321e85aa8db298af0dc42",
+      "block": 12235147,
+      "gasUsed": 1038277,
+      "feeWei": "207655410382770"
+    },
+    {
+      "label": "grant submit-input to supplier-b",
+      "role": "controller",
+      "hash": "0xd2ad5c228908729c105a386f89de4a0bf0f2e9b5082d51d77c49f5b233dc23b6",
+      "block": 12235148,
+      "gasUsed": 940357,
+      "feeWei": "188071409403570"
+    },
+    {
+      "label": "grant submit-input to client",
+      "role": "controller",
+      "hash": "0xcce21207a1f2a15e9757d3d93cb28595f369d9129a9cd90f50e3d0d0164f807b",
+      "block": 12235149,
+      "gasUsed": 940345,
+      "feeWei": "188069009403450"
+    },
+    {
+      "label": "grant request-operation to client",
+      "role": "controller",
+      "hash": "0xec8291819a099db9eb68de732c192281e9ed585487976bdaea8b3d92993cd51e",
+      "block": 12235150,
+      "gasUsed": 832053,
+      "feeWei": "166410608320530"
+    },
+    {
+      "label": "grant accept-result to client",
+      "role": "controller",
+      "hash": "0x1b49d3c473aa38cf1649f24373db3df2aa27f536f85e1cb2b667bfff48a6ddfa",
+      "block": 12235151,
+      "gasUsed": 832053,
+      "feeWei": "166410608320530"
+    },
+    {
+      "label": "grant execute-operation to executor",
+      "role": "controller",
+      "hash": "0x1c50d5e525c4afbaa2652ff072a83e9b8b59ae733d30ec7de493997090f2ab44",
+      "block": 12235152,
+      "gasUsed": 832053,
+      "feeWei": "166410608320530"
+    },
+    {
+      "label": "grant request-disclosure to client",
+      "role": "controller",
+      "hash": "0x1c5f513740a70dfa31b84071c9550160406e4b68611df457489c2ee618260f00",
+      "block": 12235153,
+      "gasUsed": 940357,
+      "feeWei": "188071409403570"
+    },
+    {
+      "label": "grant receive-view to client",
+      "role": "controller",
+      "hash": "0x676c7029d36d182a4a6aa145f8e09838e957cb88b6974f26ed99ce398c6ee1c8",
+      "block": 12235154,
+      "gasUsed": 940357,
+      "feeWei": "188071409403570"
+    },
+    {
+      "label": "grant request-disclosure to supplier-a",
+      "role": "controller",
+      "hash": "0xd36b12641a72c635f811621771e7ec9cb0105b80741813cf32b8f3e93dd32031",
+      "block": 12235155,
+      "gasUsed": 940357,
+      "feeWei": "188071409403570"
+    },
+    {
+      "label": "grant receive-view to supplier-a",
+      "role": "controller",
+      "hash": "0x9aad9682e90d06390bcc1e02dc487153c9a62e3595580d0854cd5cd6abc6011f",
+      "block": 12235156,
+      "gasUsed": 940357,
+      "feeWei": "188071409403570"
+    },
+    {
+      "label": "grant request-disclosure to supplier-b",
+      "role": "controller",
+      "hash": "0xcda70451e6a25be1c05cb3217d455cb8d0873d8f46da71bbf73afec44d29fc66",
+      "block": 12235157,
+      "gasUsed": 940357,
+      "feeWei": "188071409403570"
+    },
+    {
+      "label": "grant receive-view to supplier-b",
+      "role": "controller",
+      "hash": "0xc7cee16adb960954bd9b93e9cd7521c70bd63f275d9c5193071a7d35c3a1885a",
+      "block": 12235158,
+      "gasUsed": 940357,
+      "feeWei": "188071409403570"
+    },
+    {
+      "label": "grant request-disclosure to client",
+      "role": "controller",
+      "hash": "0x892fdbb76d01329784656e9a678e894a424fdfcf972436e9b7443fef12ebfc1b",
+      "block": 12235159,
+      "gasUsed": 940357,
+      "feeWei": "188071409403570"
+    },
+    {
+      "label": "grant receive-view to public",
+      "role": "controller",
+      "hash": "0x91f5e84f096e80a96f3e98b40a95c767e1ffe1b373e36b270cde0edea74f59f1",
+      "block": 12235160,
+      "gasUsed": 940357,
+      "feeWei": "188071409403570"
+    },
+    {
+      "label": "grant request-disclosure to auditor",
+      "role": "controller",
+      "hash": "0x8bd0780ec7644fba46c6ec45140b4bac3552a08ed286c304a42cb388c91ce516",
+      "block": 12235161,
+      "gasUsed": 1048661,
+      "feeWei": "209732210486610"
+    },
+    {
+      "label": "grant receive-view to auditor",
+      "role": "controller",
+      "hash": "0xac0713b5a0926a9449f25880983d96230812bc14d32269632af0bc274e2bc8e2",
+      "block": 12235162,
+      "gasUsed": 1048661,
+      "feeWei": "209732211535271"
+    },
+    {
+      "label": "grant approve-disclosure to controller",
+      "role": "controller",
+      "hash": "0x98d42f5ab41c57b9183aac46287e3903d94fa4a305b2fc8e1ff2e78635f84f34",
+      "block": 12235163,
+      "gasUsed": 1048649,
+      "feeWei": "209729811535139"
+    },
+    {
+      "label": "grant approve-disclosure to client",
+      "role": "controller",
+      "hash": "0xb653b74126e09738629997b3aef412aa9d19a753c9eb213806ab2496ed9b84a5",
+      "block": 12235164,
+      "gasUsed": 1048661,
+      "feeWei": "209732211535271"
+    },
+    {
+      "label": "grant anchor-record to auditor",
+      "role": "controller",
+      "hash": "0x0646d43e6e39176a8e805572d95f86953935757ce3a864f67c87f1234252b664",
+      "block": 12235165,
+      "gasUsed": 940357,
+      "feeWei": "188071410343927"
+    },
+    {
+      "label": "require two approvals for the audit view",
+      "role": "controller",
+      "hash": "0xac22a2f048b7f953790764bc461aae573ee4ff1cdee71aeab2c68231276e4c32",
+      "block": 12235166,
+      "gasUsed": 145173,
+      "feeWei": "29034601596903"
+    },
+    {
+      "label": "submit input quote-a",
+      "role": "supplier-a",
+      "hash": "0x0e03617e390c2504b820d9145c2aec2cb80614b385c1b12e4e079e7064a897b6",
+      "block": 12235167,
+      "gasUsed": 850563,
+      "feeWei": "170112610206756"
+    },
+    {
+      "label": "declare input quote-a well formed",
+      "role": "supplier-a",
+      "hash": "0x87f94189bc6ffcd6f4f19515c77a5866fe52e4182309590cb0d725e98b9a1509",
+      "block": 12235168,
+      "gasUsed": 576832,
+      "feeWei": "115366406921984"
+    },
+    {
+      "label": "submit input quote-b",
+      "role": "supplier-b",
+      "hash": "0x7daf16b13a986c915ae7742a1f001456d36494daa68483fce7be796a8d5da35f",
+      "block": 12235169,
+      "gasUsed": 850563,
+      "feeWei": "170112610206756"
+    },
+    {
+      "label": "declare input quote-b well formed",
+      "role": "supplier-b",
+      "hash": "0xf2a979800ff7d5672b657641ade8af1b5ddbf0eccaf7b45e6fdff67100ad3d76",
+      "block": 12235170,
+      "gasUsed": 576820,
+      "feeWei": "115364006921840"
+    },
+    {
+      "label": "submit input cap",
+      "role": "client",
+      "hash": "0x4909c9d96c4269a954d6f76897f800a7fe0bad12e040228b14d198f5629b65d2",
+      "block": 12235171,
+      "gasUsed": 850551,
+      "feeWei": "170110210206612"
+    },
+    {
+      "label": "declare input cap well formed",
+      "role": "client",
+      "hash": "0x89385c542197846475e20f6f03fbb824d663d04a096b3f2c3f4522b989a543b2",
+      "block": 12235172,
+      "gasUsed": 576832,
+      "feeWei": "115366406921984"
+    },
+    {
+      "label": "relay signed request best-quote",
+      "role": "relayer",
+      "hash": "0x8473a4dedb164fe81cdc12288cb03af1ad58421b8bfc02860f68f677c0cc11b6",
+      "block": 12235173,
+      "gasUsed": 1666283,
+      "feeWei": "333256619995396"
+    },
+    {
+      "label": "submit result best-quote",
+      "role": "executor",
+      "hash": "0x5857e13380be6d86f98a214dc95c1f39d0d59687f4d6f4c15519bab7e5474509",
+      "block": 12235174,
+      "gasUsed": 1112473,
+      "feeWei": "222494613349676"
+    },
+    {
+      "label": "record re-execution of best-quote",
+      "role": "verifier",
+      "hash": "0x7909130e6b8805dca488aa2ba612e8e6180231705bfcfbf81f658c7fbe91b961",
+      "block": 12235175,
+      "gasUsed": 687354,
+      "feeWei": "137470808248248"
+    },
+    {
+      "label": "accept result best-quote",
+      "role": "client",
+      "hash": "0x729d0bf018f00e811bbedaa1508117ab066ca4822dee002e8acf278ce557863d",
+      "block": 12235176,
+      "gasUsed": 121567,
+      "feeWei": "24313401458804"
+    },
+    {
+      "label": "request cap-check",
+      "role": "client",
+      "hash": "0xf9268ebaeb20e58c9af6d2435f74cb4390ce970ed3980d488abe055896b0c6d2",
+      "block": 12235177,
+      "gasUsed": 1664985,
+      "feeWei": "332997019979820"
+    },
+    {
+      "label": "submit result cap-check",
+      "role": "executor",
+      "hash": "0xa5962964a8db103db591bb888fe400a30025d31250347e33371f1b82043e6acb",
+      "block": 12235178,
+      "gasUsed": 1112461,
+      "feeWei": "222492213349532"
+    },
+    {
+      "label": "record re-execution of cap-check",
+      "role": "verifier",
+      "hash": "0xf5967df71fbc891e27f8b549ca792925f97d549244e913317ab0d9ec014e3fdd",
+      "block": 12235179,
+      "gasUsed": 687342,
+      "feeWei": "137468408248104"
+    },
+    {
+      "label": "accept result cap-check",
+      "role": "client",
+      "hash": "0x81ae7165bbcd59546ee5d9459b9484c675e43a711b254ee4f3a0d33d41db3bf8",
+      "block": 12235180,
+      "gasUsed": 121555,
+      "feeWei": "24311001458660"
+    },
+    {
+      "label": "request view-client",
+      "role": "client",
+      "hash": "0xa99e8e3d59271d88572c1606dacb08872649b09036aa90422a6ca587d82f29fe",
+      "block": 12235181,
+      "gasUsed": 1658175,
+      "feeWei": "331635019898100"
+    },
+    {
+      "label": "submit result view-client",
+      "role": "executor",
+      "hash": "0x5e66a4170ff5459deb92f3f8314913345b120ce53a2f5c308c5e15474e2e8e38",
+      "block": 12235182,
+      "gasUsed": 1220393,
+      "feeWei": "244078614644716"
+    },
+    {
+      "label": "record re-execution of view-client",
+      "role": "verifier",
+      "hash": "0x8f520bac28f7e830335098ad848ffab661bac0497bf92464b69a56ea36c4e3ad",
+      "block": 12235183,
+      "gasUsed": 687354,
+      "feeWei": "137470808248248"
+    },
+    {
+      "label": "accept result view-client",
+      "role": "client",
+      "hash": "0x1d39f993b587a421d55b59f9f32d683de95618443d205390322ef6fd3c83b91c",
+      "block": 12235184,
+      "gasUsed": 121567,
+      "feeWei": "24313401458804"
+    },
+    {
+      "label": "request view-supplier-a",
+      "role": "client",
+      "hash": "0x32d4be96e62bfbb713ceba373dc7df8339fe36086949c09834ba5e3eb8cea9fc",
+      "block": 12235185,
+      "gasUsed": 1658175,
+      "feeWei": "331635019898100"
+    },
+    {
+      "label": "submit result view-supplier-a",
+      "role": "executor",
+      "hash": "0x23f0f2c71e11b95e277a9778b72043d4e572f5d41d639b61b98c7a338aa2c64a",
+      "block": 12235186,
+      "gasUsed": 1220393,
+      "feeWei": "244078614644716"
+    },
+    {
+      "label": "record re-execution of view-supplier-a",
+      "role": "verifier",
+      "hash": "0x652396ed138b7692118f6c0e7bf012a1b8b81f5b88b7692dcdf70a686515ba08",
+      "block": 12235187,
+      "gasUsed": 687354,
+      "feeWei": "137470808248248"
+    },
+    {
+      "label": "accept result view-supplier-a",
+      "role": "client",
+      "hash": "0x5b304b86c68c88ca10ee8bf3bcbaec56f19b1a369f4ae476803c2e6b48f5f55d",
+      "block": 12235188,
+      "gasUsed": 121567,
+      "feeWei": "24313401458804"
+    },
+    {
+      "label": "request view-supplier-b",
+      "role": "client",
+      "hash": "0x21ef5954d2dc25468bd0c83372d0b7332e318360ab60d5500de40ea8e21b424f",
+      "block": 12235189,
+      "gasUsed": 1658175,
+      "feeWei": "331635019898100"
+    },
+    {
+      "label": "submit result view-supplier-b",
+      "role": "executor",
+      "hash": "0x0483eb587ffa49d856a708ef90ff07c31df6cfa12619904a401e9d2c341c9a7f",
+      "block": 12235190,
+      "gasUsed": 1220393,
+      "feeWei": "244078614644716"
+    },
+    {
+      "label": "record re-execution of view-supplier-b",
+      "role": "verifier",
+      "hash": "0x5b3924b840b4733b3caf7528588af96eca9bff87435402c5eb3247a0c93b63d3",
+      "block": 12235191,
+      "gasUsed": 687354,
+      "feeWei": "137470808248248"
+    },
+    {
+      "label": "accept result view-supplier-b",
+      "role": "client",
+      "hash": "0xa1c6881b3adb51b435ae3666f033a391eeca09b8a4c90276d1eee263aea4d898",
+      "block": 12235192,
+      "gasUsed": 121567,
+      "feeWei": "24313401458804"
+    },
+    {
+      "label": "request view-public",
+      "role": "client",
+      "hash": "0x61760307ec2b468d566687e7fcb398d814a994b3c1dd3a7aa086abed6fe9b933",
+      "block": 12235193,
+      "gasUsed": 1658175,
+      "feeWei": "331635019898100"
+    },
+    {
+      "label": "submit result view-public",
+      "role": "executor",
+      "hash": "0x06aa96c6201ee34bf3946ba64305c950a384a9cf9efe0f91a05993443d28c78e",
+      "block": 12235194,
+      "gasUsed": 1220393,
+      "feeWei": "244078615865109"
+    },
+    {
+      "label": "record re-execution of view-public",
+      "role": "verifier",
+      "hash": "0x1c4c1622c67aa97a359ea571db82416556034f58d0a580bfbb1d10a82d10ff20",
+      "block": 12235195,
+      "gasUsed": 687354,
+      "feeWei": "137470808935602"
+    },
+    {
+      "label": "accept result view-public",
+      "role": "client",
+      "hash": "0x1ba6795de4f0de54d8b40a44d4d18d5f54826f22d51796efbb15cf619f066b09",
+      "block": 12235196,
+      "gasUsed": 121567,
+      "feeWei": "24313401580371"
+    },
+    {
+      "label": "request release of client view",
+      "role": "client",
+      "hash": "0xdf702a489bdba2170703f015e39b732b4a5f4e7ca34bd2dec0d6b32662fbfa8d",
+      "block": 12235197,
+      "gasUsed": 1247103,
+      "feeWei": "249420616212339"
+    },
+    {
+      "label": "supplier-a attests release",
+      "role": "supplier-a",
+      "hash": "0xe1294befbfc77de7c1ab237bd96554887e63ecdd4d899a5edcb79314b33e28c0",
+      "block": 12235198,
+      "gasUsed": 264797,
+      "feeWei": "52959403442361"
+    },
+    {
+      "label": "supplier-b attests release",
+      "role": "supplier-b",
+      "hash": "0xa0b9b6d31118681bbcbe85737772cced4d1b27f3292e981ad652f8dba06f6cda",
+      "block": 12235199,
+      "gasUsed": 264797,
+      "feeWei": "52959403442361"
+    },
+    {
+      "label": "client attests release",
+      "role": "client",
+      "hash": "0x7b2d3d909a6b5a31544ded3dd056fdcac7cd86a16f25bdfadbd201bd4446d087",
+      "block": 12235200,
+      "gasUsed": 266152,
+      "feeWei": "53230403459976"
+    },
+    {
+      "label": "request release of supplier-a view",
+      "role": "supplier-a",
+      "hash": "0x32014003e41413c08c15ac3de1c6e1161534de3bf6c4e497c9a6eb1a5cf49bbc",
+      "block": 12235201,
+      "gasUsed": 1247091,
+      "feeWei": "249418216212183"
+    },
+    {
+      "label": "supplier-a attests release",
+      "role": "supplier-a",
+      "hash": "0x38a52143da8f5f892d3fdbf038499ad9035782dfaa0f79029865b60077d5f938",
+      "block": 12235202,
+      "gasUsed": 264785,
+      "feeWei": "52957003442205"
+    },
+    {
+      "label": "supplier-b attests release",
+      "role": "supplier-b",
+      "hash": "0xce1f767a3d189803cc47a7d2f7d5772c66f4c5d9c1fe611fd13c405538cd08d1",
+      "block": 12235203,
+      "gasUsed": 264785,
+      "feeWei": "52957003442205"
+    },
+    {
+      "label": "client attests release",
+      "role": "client",
+      "hash": "0x1aa9a096754826b7d014544306d477cb58aaf96d0de7f79b6e6b2b01c50234ff",
+      "block": 12235204,
+      "gasUsed": 266140,
+      "feeWei": "53228003459820"
+    },
+    {
+      "label": "request release of supplier-b view",
+      "role": "supplier-b",
+      "hash": "0x44229566d2f7182c0028b0cfca6ec23a3fb498f36e0c6814b2029b6d69cb8cfe",
+      "block": 12235205,
+      "gasUsed": 1247103,
+      "feeWei": "249420616212339"
+    },
+    {
+      "label": "supplier-a attests release",
+      "role": "supplier-a",
+      "hash": "0x37c2c548694144ada12fbcdfca8901c8a683e4865bb137560303d682125de02f",
+      "block": 12235206,
+      "gasUsed": 264797,
+      "feeWei": "52959403442361"
+    },
+    {
+      "label": "supplier-b attests release",
+      "role": "supplier-b",
+      "hash": "0xdef970ac690e7cfebbab3fa10ce43dfff6aa1ba495109407a460af00aa365313",
+      "block": 12235207,
+      "gasUsed": 264797,
+      "feeWei": "52959403442361"
+    },
+    {
+      "label": "client attests release",
+      "role": "client",
+      "hash": "0xa5470bca88887e7d75e29752e32fc35e003cfa021e7cf9ddfc8fde73fb238fd8",
+      "block": 12235208,
+      "gasUsed": 266152,
+      "feeWei": "53230403459976"
+    },
+    {
+      "label": "request release of public view",
+      "role": "client",
+      "hash": "0x8a08a7558ca4691c60a2f65522a67c385f46b467583d046a36bbc4274679f473",
+      "block": 12235209,
+      "gasUsed": 1138799,
+      "feeWei": "227759814804387"
+    },
+    {
+      "label": "supplier-a attests release",
+      "role": "supplier-a",
+      "hash": "0x754e219587402be43835e5914fd181a2cd78f2b390f825003238cc970c3b559c",
+      "block": 12235210,
+      "gasUsed": 264797,
+      "feeWei": "52959403442361"
+    },
+    {
+      "label": "supplier-b attests release",
+      "role": "supplier-b",
+      "hash": "0x36e7ab5a36c2856e8f32aa28e29ac535609c90cd9d1d0a15d1ab7fbcf9331a11",
+      "block": 12235211,
+      "gasUsed": 264797,
+      "feeWei": "52959403442361"
+    },
+    {
+      "label": "client attests release",
+      "role": "client",
+      "hash": "0xe30f483a18ada656beac81a2ffcaa45fa61fa092da14ea417375bd1f3d0e2f7a",
+      "block": 12235212,
+      "gasUsed": 266152,
+      "feeWei": "53230403459976"
+    },
+    {
+      "label": "state that no proof of correct decryption exists",
+      "role": "client",
+      "hash": "0xaf48a9781fbc31b70b7868daf95cfc6a7d3e207ce80db93fae6771a667eed332",
+      "block": 12235213,
+      "gasUsed": 576832,
+      "feeWei": "115366407498816"
+    },
+    {
+      "label": "create a second scope",
+      "role": "relayer",
+      "hash": "0x3558a54e69c87d0018fa5a317c282c1f28a73851b3e531c05159efba18e64972",
+      "block": 12235214,
+      "gasUsed": 687755,
+      "feeWei": "137551008940815"
+    },
+    {
+      "label": "second scope admits the key context",
+      "role": "relayer",
+      "hash": "0x52718bb82757502098fa5c5298e952dc5b41b2b3d6c10a60ef77ec6e8b619076",
+      "block": 12235215,
+      "gasUsed": 132992,
+      "feeWei": "26598401728896"
+    },
+    {
+      "label": "second scope grants itself request-disclosure",
+      "role": "relayer",
+      "hash": "0x430122775272b0e031bf24bb332a0467df5f1cfdf80815f9a3f6b679addcac26",
+      "block": 12235216,
+      "gasUsed": 832053,
+      "feeWei": "166410610816689"
+    },
+    {
+      "label": "second scope grants itself receive-view",
+      "role": "relayer",
+      "hash": "0xd75ecc1ecec1df7622a7335f0bff078476791385ed9fc83cc77d27192461d1e6",
+      "block": 12235217,
+      "gasUsed": 832053,
+      "feeWei": "166410610816689"
+    },
+    {
+      "label": "second scope grants itself request-operation",
+      "role": "relayer",
+      "hash": "0x2ba7fc9d6778237ed075b54f63a60577306f608fdd12759d99243020c70d1aaf",
+      "block": 12235218,
+      "gasUsed": 832053,
+      "feeWei": "166410610816689"
+    },
+    {
+      "label": "auditor requests the state as it is",
+      "role": "auditor",
+      "hash": "0x0db3ba0adb7ce237166aab6b23a8b76dc5ebd47bef2e1320fd904b2bfbdf25c5",
+      "block": 12235219,
+      "gasUsed": 1233712,
+      "feeWei": "246742416038256"
+    },
+    {
+      "label": "controller approves the audit release",
+      "role": "controller",
+      "hash": "0x5845c52513dd20c239541dfc5cf4bc4ead6e8e9e8109efc0c9a4ebde5d319b69",
+      "block": 12235220,
+      "gasUsed": 268528,
+      "feeWei": "53705603490864"
+    },
+    {
+      "label": "client approves the audit release",
+      "role": "client",
+      "hash": "0x11eff502f03695e1b1da97682f059e993521e74e84baf6e87bc13c6267c54250",
+      "block": 12235221,
+      "gasUsed": 269883,
+      "feeWei": "53976603508479"
+    },
+    {
+      "label": "supplier-a attests release",
+      "role": "supplier-a",
+      "hash": "0x587d9e052a44fae86224e9f579300321513fc74e9cb18bbce4c6a2c2df7ef295",
+      "block": 12235222,
+      "gasUsed": 254343,
+      "feeWei": "50868603306459"
+    },
+    {
+      "label": "controller revokes the auditor's grant",
+      "role": "controller",
+      "hash": "0xa83374fde5b367cfb4467093cf354904e9f47105dadb1dffb46a0be4823f1291",
+      "block": 12235223,
+      "gasUsed": 129869,
+      "feeWei": "25973801688297"
+    },
+    {
+      "label": "anybody closes the stopped release",
+      "role": "relayer",
+      "hash": "0x1cf513d5e68a4576f046b3b0b1da0158b7fa524b8b1abc09d3f39259bbd18969",
+      "block": 12235224,
+      "gasUsed": 157055,
+      "feeWei": "31411002041715"
+    },
+    {
+      "label": "grant receive-view to auditor",
+      "role": "controller",
+      "hash": "0xbd79b78fe35d24374c7038909144fe47235e92a0c1f7842ad494a061d6342966",
+      "block": 12235225,
+      "gasUsed": 950741,
+      "feeWei": "190148212359633"
+    },
+    {
+      "label": "auditor requests again",
+      "role": "auditor",
+      "hash": "0xa560af33139f2feabb3d819d0d1071fa2ea8fd62d19426b9d58693718ad672e4",
+      "block": 12235226,
+      "gasUsed": 1240561,
+      "feeWei": "248112216127293"
+    },
+    {
+      "label": "controller approves",
+      "role": "controller",
+      "hash": "0x3c749248b0c26c1ecdef78bdf2ae16b8ab3edef8da3c2c3601b15996bf1cb749",
+      "block": 12235227,
+      "gasUsed": 275377,
+      "feeWei": "55075403579901"
+    },
+    {
+      "label": "client approves",
+      "role": "client",
+      "hash": "0x0e4ecd107b4f20d1f84805a3fefe6b9f8051445c3bffc1dfcd4a592d36bf229f",
+      "block": 12235228,
+      "gasUsed": 276732,
+      "feeWei": "55346403597516"
+    },
+    {
+      "label": "supplier-a attests release",
+      "role": "supplier-a",
+      "hash": "0x79c06720990623b5019deacfb6077663e31755dafa87038f5116c02fcbb9147d",
+      "block": 12235229,
+      "gasUsed": 261192,
+      "feeWei": "52238403395496"
+    },
+    {
+      "label": "supplier-b attests release",
+      "role": "supplier-b",
+      "hash": "0xc555e65a721915962db871a95e7540df755f7eb0cdb4b7a162eab5b511756868",
+      "block": 12235230,
+      "gasUsed": 261192,
+      "feeWei": "52238403395496"
+    },
+    {
+      "label": "client attests release",
+      "role": "client",
+      "hash": "0xd99f93ee596fe52080158d165c258c346029b856c3d6ca23e303081cf370d2a5",
+      "block": 12235231,
+      "gasUsed": 262547,
+      "feeWei": "52509403413111"
+    },
+    {
+      "label": "supplier A requests its view with a short window",
+      "role": "supplier-a",
+      "hash": "0xf57d5b515f46a0fa3f82678193e32e5e2c94885253f18463a483bd349785a359",
+      "block": 12235232,
+      "gasUsed": 1247091,
+      "feeWei": "249418216212183"
+    },
+    {
+      "label": "supplier-a attests release",
+      "role": "supplier-a",
+      "hash": "0xf21736067519e7bc805ffda0a35474603c4a11d8be5cea8ef880a579a66df49a",
+      "block": 12235233,
+      "gasUsed": 264797,
+      "feeWei": "52959403442361"
+    },
+    {
+      "label": "anybody marks the request expired",
+      "role": "relayer",
+      "hash": "0xf2ff934f7fe48e231a14bd4990a99442125c2c06cb7616c48548463e8a4a3574",
+      "block": 12235252,
+      "gasUsed": 32009,
+      "feeWei": "6401800384108"
+    },
+    {
+      "label": "client requests the public view again",
+      "role": "client",
+      "hash": "0x6aae33c26afe59d3086250a7bfcb1e653bc69e656cdb206215d7330bb8dafb6a",
+      "block": 12235253,
+      "gasUsed": 1138799,
+      "feeWei": "227759813665588"
+    },
+    {
+      "label": "pause the scope",
+      "role": "controller",
+      "hash": "0xde3734acc6c25e6b46ea5aa73a64e2c8fdf3e563a0899b8712e340bf79009c16",
+      "block": 12235254,
+      "gasUsed": 31784,
+      "feeWei": "6356800381408"
+    },
+    {
+      "label": "resume the scope",
+      "role": "controller",
+      "hash": "0x5af542350d7659ae4cb4a7d5c14f14c3b81390286b45c1bd2bca2c30f981f0af",
+      "block": 12235255,
+      "gasUsed": 31768,
+      "feeWei": "6353600381216"
+    },
+    {
+      "label": "supplier-a attests release",
+      "role": "supplier-a",
+      "hash": "0xa1a748257df4c54a1f3c46a95c8063469041bb49bb730a4199bb0d9b19a32d78",
+      "block": 12235256,
+      "gasUsed": 264785,
+      "feeWei": "52957003442205"
+    },
+    {
+      "label": "supplier-b attests release",
+      "role": "supplier-b",
+      "hash": "0x65b7afd4db50c5a568859123c19c315139b125aff64ead9ce0e961774d74e8da",
+      "block": 12235257,
+      "gasUsed": 264785,
+      "feeWei": "52957003177420"
+    },
+    {
+      "label": "client attests release",
+      "role": "client",
+      "hash": "0xcc885f2b0c50f532deb3633a8e7b7b6d8909de899168b4f6e40e8c46c430b93e",
+      "block": 12235258,
+      "gasUsed": 266140,
+      "feeWei": "53228003193680"
+    },
+    {
+      "label": "request an operation under version 1",
+      "role": "client",
+      "hash": "0xb3344e5728033f79e92768c6e6c0827ace3affd7f499db6218b36fe9e46ae11e",
+      "block": 12235259,
+      "gasUsed": 1658175,
+      "feeWei": "331635019898100"
+    },
+    {
+      "label": "request a release under version 1",
+      "role": "client",
+      "hash": "0x252df0ed9e56c659d2804c3460b0ff82ef5c938f2006a4edb0012906b322d57d",
+      "block": 12235260,
+      "gasUsed": 1247103,
+      "feeWei": "249420614965236"
+    },
+    {
+      "label": "activate policy version 2",
+      "role": "controller",
+      "hash": "0xc807479499ff01e5eb1754654d3fd19cea7830b605d0cef7efc99c429df206f1",
+      "block": 12235261,
+      "gasUsed": 255782,
+      "feeWei": "51156403069384"
+    },
+    {
+      "label": "anybody ends the stranded operation",
+      "role": "relayer",
+      "hash": "0xfceee0e00dd6f88bcd444aebce1cbe30b8345f00f6da9f3e9e214c7affbe5134",
+      "block": 12235262,
+      "gasUsed": 52236,
+      "feeWei": "10447200626832"
+    },
+    {
+      "label": "anybody closes the stranded release",
+      "role": "relayer",
+      "hash": "0x8d011e5079b10d3920efd4cc6176553a83cf54c789347ed583bd4c93d42031cb",
+      "block": 12235263,
+      "gasUsed": 78550,
+      "feeWei": "15710000864050"
+    },
+    {
+      "label": "revoke submit-input of supplier B",
+      "role": "controller",
+      "hash": "0xafa0561e077de04a84d14a5359be2f40e8e05faf3a8d6eeb9fc85702e508ce4d",
+      "block": 12235264,
+      "gasUsed": 129869,
+      "feeWei": "25973801428559"
+    },
+    {
+      "label": "revoke request-disclosure of supplier B",
+      "role": "controller",
+      "hash": "0x8dd2e5e064cc66a1fc3fd696e60ff87fc5722884eca66e27ad48878b321bb5aa",
+      "block": 12235265,
+      "gasUsed": 129869,
+      "feeWei": "25973801428559"
+    },
+    {
+      "label": "revoke receive-view of supplier B",
+      "role": "controller",
+      "hash": "0x70449a7ac82b4dcb91342b8e09fbc4fe83823b95dd02365d449ad9cfec1b98be",
+      "block": 12235266,
+      "gasUsed": 129869,
+      "feeWei": "25973801428559"
+    },
+    {
+      "label": "open key epoch 2, earlier objects retained",
+      "role": "key-admin",
+      "hash": "0x24aad5d4f36747ba60e9175a2d02688f9a07024d9bceaea8b508fc73461f9b55",
+      "block": 12235268,
+      "gasUsed": 717829,
+      "feeWei": "143565807896119"
+    },
+    {
+      "label": "grant submit-input to supplier-d",
+      "role": "controller",
+      "hash": "0x4f9aa3b33e7b0e63b9fa14a06cca1785713a16ba6a51b81494e7b176891c6919",
+      "block": 12235269,
+      "gasUsed": 940357,
+      "feeWei": "188071410343927"
+    },
+    {
+      "label": "grant request-disclosure to supplier-d",
+      "role": "controller",
+      "hash": "0x985d958c47d812a2fd3887a35b6a53f8481be8e47bad85303d8f02f3b6f0a94b",
+      "block": 12235270,
+      "gasUsed": 940357,
+      "feeWei": "188071411284284"
+    },
+    {
+      "label": "grant receive-view to supplier-d",
+      "role": "controller",
+      "hash": "0x49326d32c80eef1b15d3c8a474b0d1e18c9494ef89ca685f8437fea68c42997b",
+      "block": 12235271,
+      "gasUsed": 940357,
+      "feeWei": "188071411284284"
+    },
+    {
+      "label": "client requests an epoch 1 view after the change of epoch",
+      "role": "client",
+      "hash": "0x8761720c84fb13b4eeb38dda4b4aeb695230c207360c9e5a2bdcaef0abe87898",
+      "block": 12235272,
+      "gasUsed": 1269008,
+      "feeWei": "253801615228096"
+    },
+    {
+      "label": "supplier-a attests release",
+      "role": "supplier-a",
+      "hash": "0xa2dcca5d912141dad779d080a8a252b410f0e466b72df1d29834f3c8ebc5ad23",
+      "block": 12235273,
+      "gasUsed": 282469,
+      "feeWei": "56493803389628"
+    },
+    {
+      "label": "supplier-b attests release",
+      "role": "supplier-b",
+      "hash": "0xa5a51f23371a844b75ec725c022c3bd55aae7137e9bbbc3a226644a4d7818c75",
+      "block": 12235274,
+      "gasUsed": 282469,
+      "feeWei": "56493803389628"
+    },
+    {
+      "label": "client attests release",
+      "role": "client",
+      "hash": "0xb0c3b4389523ab96ec0f4639545f2efabe805bd0ead5ac7fab51c73e913bb79f",
+      "block": 12235275,
+      "gasUsed": 283824,
+      "feeWei": "56764803405888"
+    },
+    {
+      "label": "submit input quote-a-2",
+      "role": "supplier-a",
+      "hash": "0x42d232c25beccb9a61ca2632ee22109d3deaf3d694e2f5b8e251b4a9ab42e297",
+      "block": 12235276,
+      "gasUsed": 850563,
+      "feeWei": "170112610206756"
+    },
+    {
+      "label": "declare input quote-a-2 well formed",
+      "role": "supplier-a",
+      "hash": "0x1664a8478c028129a1369bf34ca30e635ac7dcad7bc7ea2a2ac374b3cdbd8182",
+      "block": 12235277,
+      "gasUsed": 576832,
+      "feeWei": "115366406921984"
+    },
+    {
+      "label": "submit input quote-d-2",
+      "role": "supplier-d",
+      "hash": "0xdfd1b33207f588ed1dbcd5126c976fad18aa196a657c0a476ac35c68e5d1d400",
+      "block": 12235278,
+      "gasUsed": 850563,
+      "feeWei": "170112610206756"
+    },
+    {
+      "label": "declare input quote-d-2 well formed",
+      "role": "supplier-d",
+      "hash": "0x0e165bf1fbd2d1a13b67e74783e70ff074c02a8211805234911060f834535b8e",
+      "block": 12235279,
+      "gasUsed": 576832,
+      "feeWei": "115366406921984"
+    },
+    {
+      "label": "submit input cap-2",
+      "role": "client",
+      "hash": "0x5b4ffd57bb8cf20c1634d5cce0dd3d0aa2e6061d6d36546e8911955fd7114f6f",
+      "block": 12235280,
+      "gasUsed": 850551,
+      "feeWei": "170110210206612"
+    },
+    {
+      "label": "declare input cap-2 well formed",
+      "role": "client",
+      "hash": "0x485cdce6e9df36d38ae57086928f53b2f918938ccd5cd73889a66c190524a79b",
+      "block": 12235281,
+      "gasUsed": 576832,
+      "feeWei": "115366406921984"
+    },
+    {
+      "label": "request best-quote",
+      "role": "client",
+      "hash": "0x410a9fb34b3540e6f08ba817dfc3b9191548d73162bae523e081137d73c492bb",
+      "block": 12235282,
+      "gasUsed": 1660985,
+      "feeWei": "332197019931820"
+    },
+    {
+      "label": "submit result best-quote",
+      "role": "executor",
+      "hash": "0x2ba9f549b6d2a0e0f1ace7ef25433dec3e6884f48af478cb2a9762361baf6c89",
+      "block": 12235283,
+      "gasUsed": 1112473,
+      "feeWei": "222494613349676"
+    },
+    {
+      "label": "record re-execution of best-quote",
+      "role": "verifier",
+      "hash": "0xd6b0be39547a52a9c970c8574d3a7eb697cfd45374b149e28a3ef84d3c7b284f",
+      "block": 12235284,
+      "gasUsed": 687354,
+      "feeWei": "137470808248248"
+    },
+    {
+      "label": "accept result best-quote",
+      "role": "client",
+      "hash": "0x3fa03631078c4e9d443a62c82bf7887c6bf9e520af9f33e6b362eba98ad522a4",
+      "block": 12235285,
+      "gasUsed": 121567,
+      "feeWei": "24313401458804"
+    },
+    {
+      "label": "request cap-check",
+      "role": "client",
+      "hash": "0x47d9add625d8e51159b655d2ae0a6e0444c1772db9a84b829feb9ac12b0f96e3",
+      "block": 12235286,
+      "gasUsed": 1664997,
+      "feeWei": "332999419979964"
+    },
+    {
+      "label": "submit result cap-check",
+      "role": "executor",
+      "hash": "0xf74e8cb1af992ac76faad51f1a59eb6f9728e3b9020b0cec52fedd621895161a",
+      "block": 12235287,
+      "gasUsed": 1112473,
+      "feeWei": "222494613349676"
+    },
+    {
+      "label": "record re-execution of cap-check",
+      "role": "verifier",
+      "hash": "0xe53f3cbbc616dafd23f4c86f827d7f37e7e62ee5712ca425f1629af557a023f3",
+      "block": 12235288,
+      "gasUsed": 687354,
+      "feeWei": "137470808248248"
+    },
+    {
+      "label": "accept result cap-check",
+      "role": "client",
+      "hash": "0x460f4ee77bb9911badb2f57443d0c12062fbd461d799b791b0aac1eedcdad65e",
+      "block": 12235289,
+      "gasUsed": 121567,
+      "feeWei": "24313401458804"
+    },
+    {
+      "label": "request view-client",
+      "role": "client",
+      "hash": "0xdb56358e77081ae4b7184d3608ce3fe055c435dcd322818fa927597a13178ec9",
+      "block": 12235290,
+      "gasUsed": 1658175,
+      "feeWei": "331635019898100"
+    },
+    {
+      "label": "submit result view-client",
+      "role": "executor",
+      "hash": "0xf946d371a696d9b7ec02db8d6eae909a445533fc99cb2369e395312e350d83f8",
+      "block": 12235291,
+      "gasUsed": 1220393,
+      "feeWei": "244078614644716"
+    },
+    {
+      "label": "record re-execution of view-client",
+      "role": "verifier",
+      "hash": "0x906340fea6283c00a7401a9f62a788c0849154caee9e40246feb9d31a7919c99",
+      "block": 12235293,
+      "gasUsed": 687354,
+      "feeWei": "137470808248248"
+    },
+    {
+      "label": "accept result view-client",
+      "role": "client",
+      "hash": "0xb2b63ac18270ec7787f4865040ee037d8012a11bee070c654f8a2342e8b5d0c6",
+      "block": 12235294,
+      "gasUsed": 121567,
+      "feeWei": "24313401458804"
+    },
+    {
+      "label": "client requests the epoch 2 view",
+      "role": "client",
+      "hash": "0x7a5b138d25b4d2890e6f00066f90c4c9a74876d008ec604418b5b8c70a11de94",
+      "block": 12235295,
+      "gasUsed": 1247103,
+      "feeWei": "249420614965236"
+    },
+    {
+      "label": "supplier-a attests release",
+      "role": "supplier-a",
+      "hash": "0x1c904c6f30f45813e130496826a72e73004ee0a2806fc47eabc1cb3bad4e3344",
+      "block": 12235296,
+      "gasUsed": 264797,
+      "feeWei": "52959403177564"
+    },
+    {
+      "label": "client attests release",
+      "role": "client",
+      "hash": "0xb87fa26f1bc3b1a53e58fa1fee1eef9b5bd01668af5ff346949a4776936299e9",
+      "block": 12235297,
+      "gasUsed": 264797,
+      "feeWei": "52959403442361"
+    },
+    {
+      "label": "supplier-d attests release",
+      "role": "supplier-d",
+      "hash": "0xf32932a9b59e99b3f02b0b5817dfb6bcb2214d178a6e30ff5303c6300f267967",
+      "block": 12235298,
+      "gasUsed": 266152,
+      "feeWei": "53230403459976"
+    },
+    {
+      "label": "revoke key epoch 1",
+      "role": "key-admin",
+      "hash": "0x559d4bb6c81acfec5fab90d26e2d1a47281d3451a79aa7009aeb34922da19a6a",
+      "block": 12235299,
+      "gasUsed": 32730,
+      "feeWei": "6546000425490"
+    },
+    {
+      "label": "anchor a committed record",
+      "role": "auditor",
+      "hash": "0x86704aa723411d8eeabbecafb9630602bd482832b3616c25b86a73c311133e5f",
+      "block": 12235300,
+      "gasUsed": 388946,
+      "feeWei": "77789205056298"
+    }
+  ],
+  "funding": [
+    {
+      "label": "fund client",
+      "role": "controller",
+      "hash": "0x58f95293991c18aaa1351b0030a8293cba4dc96ef94964226f2fb9ac7801dc98",
+      "block": 12235128,
+      "gasUsed": 21000,
+      "feeWei": "4200000210000"
+    },
+    {
+      "label": "fund supplier-a",
+      "role": "controller",
+      "hash": "0xc93d448679f218924cf7905502ee3eb543a5b801ee7fc0d07646b297809e79cb",
+      "block": 12235129,
+      "gasUsed": 21000,
+      "feeWei": "4200000210000"
+    },
+    {
+      "label": "fund executor",
+      "role": "controller",
+      "hash": "0x361706848f4a6ccd2d9eadd9ca56707fa160941be2f5501028e43266c030886e",
+      "block": 12235130,
+      "gasUsed": 21000,
+      "feeWei": "4200000210000"
+    },
+    {
+      "label": "fund supplier-b",
+      "role": "controller",
+      "hash": "0xae5e06448f6905607da90fa4f7e1d16be76b337db3e8d61cac2f3ec9f031271c",
+      "block": 12235131,
+      "gasUsed": 21000,
+      "feeWei": "4200000210000"
+    },
+    {
+      "label": "fund relayer",
+      "role": "controller",
+      "hash": "0x6d16847beb6177936745e2e98a88fe1a13cf0f9839a2d8b75187265b177f367b",
+      "block": 12235132,
+      "gasUsed": 21000,
+      "feeWei": "4200000210000"
+    },
+    {
+      "label": "fund verifier",
+      "role": "controller",
+      "hash": "0x56a631ae8993fe322c188149777308a5205b7c2bb48edf9227d7b4dcf2b9a097",
+      "block": 12235133,
+      "gasUsed": 21000,
+      "feeWei": "4200000210000"
+    },
+    {
+      "label": "fund key-admin",
+      "role": "controller",
+      "hash": "0x3bceaece4e89f897401a443d834650953d42af60b05897b2c9bbd3d1af093886",
+      "block": 12235134,
+      "gasUsed": 21000,
+      "feeWei": "4200000210000"
+    },
+    {
+      "label": "fund key-admin",
+      "role": "controller",
+      "hash": "0x2043a3ba75cf2f2a2329f1c8bc43ddcd170e02a62afed0fd2b67d0f2b2a20529",
+      "block": 12235267,
+      "gasUsed": 21000,
+      "feeWei": "4200000231000"
+    },
+    {
+      "label": "fund verifier",
+      "role": "controller",
+      "hash": "0x261ecca2d1c58b47ebb6df9834a2d03854c83da1c99292d1bfe7c1a6b97bfe9d",
+      "block": 12235292,
+      "gasUsed": 21000,
+      "feeWei": "4200000252000"
+    },
+    {
+      "label": "return from client",
+      "role": "client",
+      "hash": "0xbec3039752039b1b470dda9f512e2750e0d05a5f3627a5f25c3919e9e16dac5d",
+      "block": 12235301,
+      "gasUsed": 21000,
+      "feeWei": "4200000273000"
+    },
+    {
+      "label": "return from supplier-a",
+      "role": "supplier-a",
+      "hash": "0xa3fbb9f26bf250d55b7ba4c1bcbc6b02d68b441fa1a4e252752fb82bcc053f6f",
+      "block": 12235302,
+      "gasUsed": 21000,
+      "feeWei": "4200000273000"
+    },
+    {
+      "label": "return from executor",
+      "role": "executor",
+      "hash": "0x1bc55c6dce7b7aafda543d7f3ef044044a3bb1c901468bfea115557477380e4c",
+      "block": 12235303,
+      "gasUsed": 21000,
+      "feeWei": "4200000273000"
+    },
+    {
+      "label": "return from supplier-b",
+      "role": "supplier-b",
+      "hash": "0x3963c4461a23131cdf2a95ae2d2c85c764edc93c43027717eb6f886616443dc7",
+      "block": 12235304,
+      "gasUsed": 21000,
+      "feeWei": "4200000273000"
+    },
+    {
+      "label": "return from relayer",
+      "role": "relayer",
+      "hash": "0x75f739899effc197645e83c04d433eca663401ed08b3982c6267040fa65c2982",
+      "block": 12235305,
+      "gasUsed": 21000,
+      "feeWei": "4200000273000"
+    },
+    {
+      "label": "return from verifier",
+      "role": "verifier",
+      "hash": "0xc3098aa3bbcf90069c4fc4f80ac77c632a5243af17e23b18bbbee9eacc5eb28d",
+      "block": 12235306,
+      "gasUsed": 21000,
+      "feeWei": "4200000273000"
+    },
+    {
+      "label": "return from auditor",
+      "role": "auditor",
+      "hash": "0x059171e21d3a0cbaa415aadf5469f0bed5fe0cef1c490d0f1d1bcb6a55696fcd",
+      "block": 12235307,
+      "gasUsed": 21000,
+      "feeWei": "4200000273000"
+    },
+    {
+      "label": "return from supplier-d",
+      "role": "supplier-d",
+      "hash": "0xeaaa32bea850811fc660af48456e16256e6a4851dd16b437f41af9f1e3a16dea",
+      "block": 12235308,
+      "gasUsed": 21000,
+      "feeWei": "4200000273000"
+    },
+    {
+      "label": "return from key-admin",
+      "role": "key-admin",
+      "hash": "0x88d66b8a9a30e9aa18ce84fe47a085f1b8ed938bef19ef25e89fa5fd58aaea9b",
+      "block": 12235309,
+      "gasUsed": 21000,
+      "feeWei": "4200000273000"
+    }
+  ]
+}

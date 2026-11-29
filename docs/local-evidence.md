@@ -46,7 +46,7 @@ Every step of a role off the ledger ran as an operating-system process of its ow
 - That a partial decryption was computed correctly. No proof exists in this profile.
 - That no decryption happened outside the recorded path. With all holders acting together outside the ledger, nothing on the ledger would show it.
 - Conversion of objects between key epochs. The ledger rule is tested; no backend performed one.
-- Anything about the cost or the behaviour of the contracts on a public network. The gas figures are those of a local node.
+- Anything about the cost or the behaviour of the contracts on a public network. The gas figures are those of a local node; the run on Sepolia is described in [sepolia-evidence.md](sepolia-evidence.md).
 
 ## Replays
 

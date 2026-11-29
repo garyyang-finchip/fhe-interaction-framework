@@ -12,7 +12,7 @@ Title:
 ERC-8525: FHE Interaction Framework (FHE-IF)
 ```
 
-Body, everything below the line. It is the text of the first post with the pull request link added at the end of the Reference implementation section on the same day.
+Body, everything below the line. It is the text of the first post with the pull request link added at the end of the Reference implementation section on the same day, and the Sepolia deployment added before it on 2026-11-29.
 
 ---
 
@@ -77,6 +77,13 @@ https://github.com/garyyang-finchip/fhe-interaction-framework
 - One case run end to end against the contracts, 146 transactions and 78 checks: two suppliers submit encrypted quotes and a client an encrypted cap; an executor finds the lower quote, checks it against the cap and derives one view per audience in three rounds with no decryption in between; a second account re-executes every round; each audience receives its own view from the three holders. The run continues through refusals, a release stopped by a revocation between two attestations, expiry, a pause, a policy update with requests in flight, and a change of key epoch after a supplier leaves.
 
 The record of that run states what it does not show: all roles were processes on one machine, inputs were not proven well formed, partial decryptions were not proven correct, and no conversion between key epochs was performed.
+
+Sepolia deployment, 2026-11-29, with the same case replayed against it from the recorded steps of that run (146 transactions, blocks 12235135 to 12235300; 77 of 77 checks with the result the specification gives; nothing computed during the replay):
+
+- `FHEIFRegistry`: https://eth-sepolia.blockscout.com/address/0xD88620Cba11BEf4DBA65C3fa7Cb81E7753AC8B8b
+- `FHEIFLedger`: https://eth-sepolia.blockscout.com/address/0x3b625A50134b77bF9C22FF09e7089659fDC06841
+- `FHEIFGrantAuthorizer`: https://eth-sepolia.blockscout.com/address/0x3b626279BEf96Ad34F2E0Ad1b85192679fe8f6C7
+- Record, addresses, phases and cost: https://github.com/garyyang-finchip/fhe-interaction-framework/blob/main/docs/sepolia-evidence.md
 
 Pull request: https://github.com/ethereum/ERCs/pull/2239
 

@@ -1,5 +1,13 @@
 # Changelog
 
+## 0.1.5 (2026-11-29)
+
+Sepolia evidence. No change to the specification, the contracts, the vectors or the driver.
+
+- The matching case was replayed on Sepolia against freshly deployed contracts with revision 0.1.4 of the driver: 77 of 77 checks, 146 transactions in blocks 12235135 to 12235300, 157,915,978 gas. `FHEIFRegistry` 0xD88620Cba11BEf4DBA65C3fa7Cb81E7753AC8B8b, `FHEIFLedger` 0x3b625A50134b77bF9C22FF09e7089659fDC06841, `FHEIFGrantAuthorizer` 0x3b626279BEf96Ad34F2E0Ad1b85192679fe8f6C7.
+- The record is `deployments/sepolia/evidence.json`, the documents of the run are in `deployments/sepolia/documents/`, and `docs/sepolia-evidence.md` gives the addresses, phases, cost and the first attempt that stopped.
+- README, local evidence, Sepolia runbook and the text of the discussion topic refer to the deployment.
+
 ## 0.1.4 (2026-11-29)
 
 Chain driver, for the run on a public network. No change to the specification, the contracts, the vectors or the recorded run.

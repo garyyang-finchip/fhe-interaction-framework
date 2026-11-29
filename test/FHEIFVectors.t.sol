@@ -3,20 +3,20 @@ pragma solidity ^0.8.20;
 
 import {Test} from "forge-std/Test.sol";
 import {stdJson} from "forge-std/StdJson.sol";
-import {FHEIFRegistry} from "../assets/erc-9999/contracts/FHEIFRegistry.sol";
-import {FHEIFLedger} from "../assets/erc-9999/contracts/FHEIFLedger.sol";
-import {IFHEIFRegistry} from "../assets/erc-9999/contracts/interfaces/IFHEIFRegistry.sol";
-import {IFHEIFLedger} from "../assets/erc-9999/contracts/interfaces/IFHEIFLedger.sol";
-import {IFHEIFAuthorizer} from "../assets/erc-9999/contracts/interfaces/IFHEIFAuthorizer.sol";
+import {FHEIFRegistry} from "../assets/erc-8525/contracts/FHEIFRegistry.sol";
+import {FHEIFLedger} from "../assets/erc-8525/contracts/FHEIFLedger.sol";
+import {IFHEIFRegistry} from "../assets/erc-8525/contracts/interfaces/IFHEIFRegistry.sol";
+import {IFHEIFLedger} from "../assets/erc-8525/contracts/interfaces/IFHEIFLedger.sol";
+import {IFHEIFAuthorizer} from "../assets/erc-8525/contracts/interfaces/IFHEIFAuthorizer.sol";
 import {AllowAll} from "./mocks/AllowAll.sol";
-import "../assets/erc-9999/contracts/interfaces/FHEIFTypes.sol";
+import "../assets/erc-8525/contracts/interfaces/FHEIFTypes.sol";
 
 /// Replays the vectors, which were written by an implementation outside Solidity, against the contracts.
 contract FHEIFVectorsTest is Test {
     using stdJson for string;
 
-    string internal constants = vm.readFile("assets/erc-9999/vectors/constants.json");
-    string internal ids = vm.readFile("assets/erc-9999/vectors/identifiers.json");
+    string internal constants = vm.readFile("assets/erc-8525/vectors/constants.json");
+    string internal ids = vm.readFile("assets/erc-8525/vectors/identifiers.json");
 
     function _id(string memory name) internal view returns (bytes32) {
         return constants.readBytes32(string.concat(".identifiers['", name, "']"));

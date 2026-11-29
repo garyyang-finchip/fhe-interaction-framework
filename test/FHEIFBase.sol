@@ -2,12 +2,12 @@
 pragma solidity ^0.8.20;
 
 import {Test} from "forge-std/Test.sol";
-import {FHEIFRegistry} from "../assets/erc-9999/contracts/FHEIFRegistry.sol";
-import {FHEIFLedger} from "../assets/erc-9999/contracts/FHEIFLedger.sol";
-import {FHEIFGrantAuthorizer} from "../assets/erc-9999/contracts/modules/FHEIFGrantAuthorizer.sol";
-import {IFHEIFRegistry} from "../assets/erc-9999/contracts/interfaces/IFHEIFRegistry.sol";
-import {IFHEIFLedger} from "../assets/erc-9999/contracts/interfaces/IFHEIFLedger.sol";
-import "../assets/erc-9999/contracts/interfaces/FHEIFTypes.sol";
+import {FHEIFRegistry} from "../assets/erc-8525/contracts/FHEIFRegistry.sol";
+import {FHEIFLedger} from "../assets/erc-8525/contracts/FHEIFLedger.sol";
+import {FHEIFGrantAuthorizer} from "../assets/erc-8525/contracts/modules/FHEIFGrantAuthorizer.sol";
+import {IFHEIFRegistry} from "../assets/erc-8525/contracts/interfaces/IFHEIFRegistry.sol";
+import {IFHEIFLedger} from "../assets/erc-8525/contracts/interfaces/IFHEIFLedger.sol";
+import "../assets/erc-8525/contracts/interfaces/FHEIFTypes.sol";
 
 /// Shared setting of the tests: one scope for a private matching of two quotes against a cap.
 /// Suppliers A and B and the client C hold the shares of the key; the executor E holds none.

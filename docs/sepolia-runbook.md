@@ -25,7 +25,7 @@ The same run was rehearsed on a local node treated as a public network: 146 tran
 
 One period passes in real time: 245 seconds, for the request that is left to expire. Every other step waits for its transaction only.
 
-Before a refusal is counted, the driver calls the ledger without sending and reads the error it names. A step that gives another result than the specification marks the run as failed.
+Before a refusal is counted, the driver calls the ledger without sending and reads the error it names. A step that gives another result than the specification marks the run as failed. Because a public endpoint may answer from a node that has not yet seen the latest block, the driver pauses briefly after every transaction and asks a few times before it takes another answer than the expected one as final.
 
 ## Accounts
 
@@ -83,7 +83,7 @@ nohup bash scripts/evidence-run.sh sepolia > ~/fheif-run.log 2>&1 &
 tail -f ~/fheif-run.log
 ```
 
-`Ctrl-C` ends the `tail` and not the run. The run takes about three quarters of an hour. It prints one line per check as it goes and ends with a line of the form `77 of 77 checks passed, 146 transactions, ...`.
+`Ctrl-C` ends the `tail` and not the run. The run takes about fifty minutes. It prints one line per check as it goes and ends with a line of the form `77 of 77 checks passed, 146 transactions, ...`.
 
 The record is `deployments/sepolia/evidence.json`. To copy it out of a terminal, the driver also writes it as a few short text parts, compressed and with a hash, and names them at the end of the log. Print them one at a time and keep each of them whole:
 
@@ -98,7 +98,7 @@ To rehearse on a local node first:
 
 ```sh
 bash scripts/evidence-run.sh replay        # a few seconds
-bash scripts/evidence-run.sh rehearsal     # about ten minutes, with real waiting, funding and returns
+bash scripts/evidence-run.sh rehearsal     # about thirteen minutes, with real waiting, funding and returns
 ```
 
 ## If something goes wrong

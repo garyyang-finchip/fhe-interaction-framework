@@ -15,6 +15,8 @@ from web3.exceptions import ContractLogicError, Web3Exception, Web3RPCError
 ROOT = pathlib.Path(__file__).resolve().parents[2]
 ANVIL_KEY = "0xac0974bec39a17e36ba4a6b4d238ff944bacb478cbed5efcae784d7bf4f2ff80"
 DEPLOYER_ROLE = "controller"
+SETTLE_SECONDS = 1.5  # pause after a transaction on a public network, before the next read
+RETRY_SECONDS = 4     # pause before a read on a public network is asked again
 TOP_UP_GAS = 2_000_000  # margin of a top-up, in gas, on a chain that is not a local test chain
 
 OPERATION_TYPES = [
@@ -158,7 +160,7 @@ class Chain:
         fields, ceiling = self.fees()
         # The limit is taken from the node's own estimate on the chain the run is made on. The estimate
         # is asked for without fee fields, so that the balance of the sender does not bound it.
-        gas = min(int(call.estimate_gas({"from": account.address}) * 1.25) + 20000, self.block_gas_limit)
+        gas = min(int(self._estimate(call, account.address) * 1.25) + 20000, self.block_gas_limit)
         self._top_up(role, account, gas * ceiling, ceiling)
         transaction = call.build_transaction({
             "from": account.address,
@@ -168,6 +170,18 @@ class Chain:
             **fields,
         })
         return self._send_raw(account, transaction, label, role, self.transactions)
+
+    def _estimate(self, call, sender):
+        """The node's estimate. A public endpoint may answer from a node that has not yet seen the
+        block of the transaction before, so a failed estimate is asked for again a few times."""
+        attempts = 1 if self.local else 4
+        for attempt in range(attempts):
+            try:
+                return call.estimate_gas({"from": sender})
+            except (ContractLogicError, Web3RPCError, OSError):
+                if attempt == attempts - 1:
+                    raise
+                time.sleep(RETRY_SECONDS)
 
     def _send_raw(self, account, transaction, label, role, record):
         transaction.setdefault("nonce", self._nonce(account.address))
@@ -194,6 +208,7 @@ class Chain:
             # A public endpoint may answer from a node that has not seen the block yet.
             while self.w3.eth.block_number < receipt["blockNumber"]:
                 time.sleep(2)
+            time.sleep(SETTLE_SECONDS)
         record.append({
             "label": label,
             "role": role,

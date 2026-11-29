@@ -2,7 +2,7 @@
 pragma solidity ^0.8.20;
 
 import "./FHEIFBase.sol";
-import {IFHEIFAuthorizer} from "../assets/erc-9999/contracts/interfaces/IFHEIFAuthorizer.sol";
+import {IFHEIFAuthorizer} from "../assets/erc-8525/contracts/interfaces/IFHEIFAuthorizer.sol";
 
 contract FHEIFRegistryTest is FHEIFBase {
     // Profiles

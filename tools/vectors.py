@@ -2,7 +2,7 @@
 # SPDX-License-Identifier: CC0-1.0
 """Writes the test vectors from an implementation that shares no code with the contracts.
 
-    python3 tools/vectors.py            writes assets/erc-9999/vectors/
+    python3 tools/vectors.py            writes assets/erc-8525/vectors/
     python3 tools/vectors.py --check    fails if the files on disk differ
 
 Identifiers, typed-data digests and interface identifiers are computed here from their definitions
@@ -20,7 +20,7 @@ from eth_account.messages import encode_typed_data
 from eth_utils import keccak, to_checksum_address
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
-ASSETS = ROOT / "assets" / "erc-9999"
+ASSETS = ROOT / "assets" / "erc-8525"
 OUT = ASSETS / "vectors"
 
 NAMES = [

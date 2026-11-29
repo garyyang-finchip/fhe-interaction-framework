@@ -9,8 +9,8 @@
                                                      specification, then checks and writes
 
 The package is written to ercs-pr-package/, which is not kept in the repository, and holds
-exactly what goes to the ERCs repository: ERCS/erc-9999.md and assets/erc-9999/. The number 9999
-is the placeholder a proposal carries until an editor assigns its number.
+exactly what goes to the ERCs repository: ERCS/erc-8525.md and assets/erc-8525/. The number 8525
+was assigned by an editor on 2026-11-29; until then the proposal carried the placeholder 9999.
 
 Before anything is written the script verifies that
 
@@ -33,7 +33,7 @@ import shutil
 import sys
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
-NUMBER = "9999"
+NUMBER = "8525"
 SPEC = ROOT / "ERCS" / f"erc-{NUMBER}.md"
 ASSETS = ROOT / "assets" / f"erc-{NUMBER}"
 DISCUSSION = re.compile(r"^https://ethereum-magicians\.org/t/[^/\s]+/[0-9]+$")

@@ -1,5 +1,20 @@
 # Changelog
 
+## 0.1.3 (2026-11-29)
+
+Number 8525 assigned by an editor in the pull request. No change to the text of the specification beyond its number and links, and none to the contracts, the vectors or the recorded run.
+
+- `ERCS/erc-9999.md` is now `ERCS/erc-8525.md` and `assets/erc-9999/` is now `assets/erc-8525/`, with `eip: 8525` in the preamble and every asset link of the specification on `../assets/eip-8525/`.
+- The discussion topic is renamed `ERC-8525: FHE Interaction Framework (FHE-IF)`; the `discussions-to` line carries its new address.
+- Every path in the tests, the backend, the tools, the scripts and the documents follows the new directory.
+
+## 0.1.2 (2026-11-29)
+
+Chain driver, for the run on a public network. No change to the specification, the contracts or the recorded run.
+
+- After every transaction on a public network the driver pauses briefly before the next read, asks for a gas estimate again if the first one fails, and asks a few times before it takes another answer to a refusal check than the expected one as final. An endpoint that answers from a node behind the latest block no longer fails a check.
+- The text of the discussion topic is recorded as posted: the pull request link is on one line.
+
 ## 0.1.1 (2026-11-29)
 
 Filed.

@@ -8,10 +8,10 @@ FHE-IF fixes how the objects of such an interaction are identified, bound to eac
 
 | | |
 | --- | --- |
-| Status | Draft, version 0.1.1 |
-| Specification | [ERCS/erc-9999.md](ERCS/erc-9999.md). No number is assigned yet; 9999 is a placeholder |
+| Status | Draft, version 0.1.3 |
+| Specification | [ERCS/erc-8525.md](ERCS/erc-8525.md), ERC-8525 |
 | Pull request | [ethereum/ERCs#2239](https://github.com/ethereum/ERCs/pull/2239) |
-| Discussion | [Ethereum Magicians, topic 30542](https://ethereum-magicians.org/t/draft-erc-fhe-interaction-framework-fhe-if/30542) |
+| Discussion | [Ethereum Magicians, topic 30542](https://ethereum-magicians.org/t/erc-8525-fhe-interaction-framework-fhe-if/30542) |
 | Requires | ERC-165, EIP-712, ERC-1271 |
 | Author | Gary Yang ([@garyyang-finchip](https://github.com/garyyang-finchip)) |
 | License | CC0-1.0 |
@@ -35,13 +35,13 @@ Out of scope: encryption schemes and parameters, key generation and resharing pr
 
 | Path | Content |
 | --- | --- |
-| `ERCS/erc-9999.md` | The specification |
-| `assets/erc-9999/contracts/interfaces/` | Types and the interfaces `IFHEIFRegistry`, `IFHEIFLedger`, `IFHEIFAuthorizer` |
-| `assets/erc-9999/contracts/` | Reference implementation: `FHEIFRegistry`, `FHEIFLedger` |
-| `assets/erc-9999/contracts/modules/` | An example authorizer: `FHEIFGrantAuthorizer` |
-| `assets/erc-9999/schemas/` | JSON Schemas of the documents |
-| `assets/erc-9999/examples/matching/` | Documents of the matching case |
-| `assets/erc-9999/vectors/` | Constants, type hashes, interface identifiers, worked identifiers, document hashes |
+| `ERCS/erc-8525.md` | The specification |
+| `assets/erc-8525/contracts/interfaces/` | Types and the interfaces `IFHEIFRegistry`, `IFHEIFLedger`, `IFHEIFAuthorizer` |
+| `assets/erc-8525/contracts/` | Reference implementation: `FHEIFRegistry`, `FHEIFLedger` |
+| `assets/erc-8525/contracts/modules/` | An example authorizer: `FHEIFGrantAuthorizer` |
+| `assets/erc-8525/schemas/` | JSON Schemas of the documents |
+| `assets/erc-8525/examples/matching/` | Documents of the matching case |
+| `assets/erc-8525/vectors/` | Constants, type hashes, interface identifiers, worked identifiers, document hashes |
 | `test/` | Foundry tests, including the vectors |
 | `backend/` | The example backend (threshold BFV over bits, a test-only stand-in, a recorded replay), the chain driver, the matching case end to end, backend conformance cases |
 | `tools/` | Vector generation, written from the specification without the Solidity code |

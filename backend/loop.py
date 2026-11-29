@@ -27,7 +27,7 @@ from eth_utils import keccak
 sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent))
 
 from fheif import common, delivery, programs  # noqa: E402
-from fheif.chain import Chain  # noqa: E402
+from fheif.chain import RETRY_SECONDS, Chain  # noqa: E402
 from fheif.common import AUDIENCE_PUBLIC, hash_document, hex32, ident, load_example  # noqa: E402
 from fheif.roles import Backend, RecordedBackend  # noqa: E402
 from fheif.store import Store  # noqa: E402
@@ -109,14 +109,21 @@ class Loop:
             self.failed = True
 
     def refused(self, name, role, call, error, reason=None):
-        """A call that the specification says is refused: checked without sending it."""
-        got, data = self.chain.refusal(role, call)
-        passed = got == error
-        detail = f"{got}"
-        if passed and reason is not None:
-            given = bytes.fromhex(data[2:])[36:68]
-            passed = given == REASON[reason]
-            detail += f"({reason})" if passed else "(another reason)"
+        """A call that the specification says is refused: checked without sending it. On a public
+        network the call is made again a few times if the answer is another one, because an
+        endpoint may answer from a node that has not yet seen the transaction before."""
+        attempts = 1 if self.chain.local else 4
+        for attempt in range(attempts):
+            got, data = self.chain.refusal(role, call)
+            passed = got == error
+            detail = f"{got}"
+            if passed and reason is not None:
+                given = bytes.fromhex(data[2:])[36:68]
+                passed = given == REASON[reason]
+                detail += f"({reason})" if passed else "(another reason)"
+            if passed or attempt == attempts - 1:
+                break
+            time.sleep(RETRY_SECONDS)
         self.check(name, passed, detail)
 
     def address(self, role):

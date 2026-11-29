@@ -1,7 +1,7 @@
 // SPDX-License-Identifier: CC0-1.0
 pragma solidity ^0.8.20;
 
-import {IFHEIFAuthorizer} from "../../assets/erc-9999/contracts/interfaces/IFHEIFAuthorizer.sol";
+import {IFHEIFAuthorizer} from "../../assets/erc-8525/contracts/interfaces/IFHEIFAuthorizer.sol";
 
 /// An authorizer for tests of identifiers: it says yes to everything.
 contract AllowAll is IFHEIFAuthorizer {

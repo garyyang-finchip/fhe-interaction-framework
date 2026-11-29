@@ -12,7 +12,7 @@ Nothing here is part of the specification. A deployment brings its own backend a
 | `test-only` | `fheif.evaluation.test-only` | The same commands on plain bits. Every file it writes carries the banner `FHEIF-TEST-ONLY-NOT-CONFIDENTIAL`. It protects nothing and is registered under a profile that says so |
 | `recorded` | that of the recorded run | Replays the steps of an earlier run of a live backend, in order, without computing anything. An object is a stub that carries the commitment of the object of the recorded run. It lets the ledger part of the matching case run on a host that has no encryption library |
 
-Parameters of the `openfhe` backend, as declared in [the profile](../assets/erc-9999/examples/matching/profile.json): plaintext modulus 2, one ciphertext per bit, multiplicative depth 12, ring dimension 16384 at the 128-bit classical level of the library, noise flooding for partial decryptions. One encrypted bit is about 1.8 MB, a 16-bit input about 29 MB, the joint evaluation key about 13 MB and a share about 0.9 MB. The ledger sees the 32-byte commitment of an object and nothing else.
+Parameters of the `openfhe` backend, as declared in [the profile](../assets/erc-8525/examples/matching/profile.json): plaintext modulus 2, one ciphertext per bit, multiplicative depth 12, ring dimension 16384 at the 128-bit classical level of the library, noise flooding for partial decryptions. One encrypted bit is about 1.8 MB, a 16-bit input about 29 MB, the joint evaluation key about 13 MB and a share about 0.9 MB. The ledger sees the 32-byte commitment of an object and nothing else.
 
 ## One role, one process
 

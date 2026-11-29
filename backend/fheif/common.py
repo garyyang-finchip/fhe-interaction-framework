@@ -7,7 +7,7 @@ import pathlib
 from eth_utils import keccak
 
 ROOT = pathlib.Path(__file__).resolve().parents[2]
-EXAMPLES = ROOT / "assets" / "erc-9999" / "examples" / "matching"
+EXAMPLES = ROOT / "assets" / "erc-8525" / "examples" / "matching"
 
 
 def canonical(document):

@@ -1,18 +1,18 @@
 # Ethereum Magicians first post
 
-Posted on 2026-11-28 as topic 30542:
+Posted on 2026-11-28 as topic 30542 with the title `Draft ERC: FHE Interaction Framework (FHE-IF)`, renamed on 2026-11-29 after the number was assigned:
 
-https://ethereum-magicians.org/t/draft-erc-fhe-interaction-framework-fhe-if/30542
+https://ethereum-magicians.org/t/erc-8525-fhe-interaction-framework-fhe-if/30542
 
 Category: ERCs
 
 Title:
 
 ```text
-Draft ERC: FHE Interaction Framework (FHE-IF)
+ERC-8525: FHE Interaction Framework (FHE-IF)
 ```
 
-Body, everything below the line. It is the text of the first post with the pull request link added at the end of the Reference implementation section on 2026-11-29.
+Body, everything below the line. It is the text of the first post with the pull request link added at the end of the Reference implementation section on the same day.
 
 ---
 
@@ -78,9 +78,7 @@ https://github.com/garyyang-finchip/fhe-interaction-framework
 
 The record of that run states what it does not show: all roles were processes on one machine, inputs were not proven well formed, partial decryptions were not proven correct, and no conversion between key epochs was performed.
 
-Pull request:
-
-https://github.com/ethereum/ERCs/pull/2239
+Pull request: https://github.com/ethereum/ERCs/pull/2239
 
 ## Open questions
 

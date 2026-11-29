@@ -8,7 +8,7 @@ FHE-IF fixes how the objects of such an interaction are identified, bound to eac
 
 | | |
 | --- | --- |
-| Status | Draft, version 0.1.3 |
+| Status | Draft, version 0.1.4 |
 | Specification | [ERCS/erc-8525.md](ERCS/erc-8525.md), ERC-8525 |
 | Pull request | [ethereum/ERCs#2239](https://github.com/ethereum/ERCs/pull/2239) |
 | Discussion | [Ethereum Magicians, topic 30542](https://ethereum-magicians.org/t/erc-8525-fhe-interaction-framework-fhe-if/30542) |

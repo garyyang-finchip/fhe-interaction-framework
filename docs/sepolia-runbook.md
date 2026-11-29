@@ -25,7 +25,7 @@ The same run was rehearsed on a local node treated as a public network: 146 tran
 
 One period passes in real time: 245 seconds, for the request that is left to expire. Every other step waits for its transaction only.
 
-Before a refusal is counted, the driver calls the ledger without sending and reads the error it names. A step that gives another result than the specification marks the run as failed. Because a public endpoint may answer from a node that has not yet seen the latest block, the driver pauses briefly after every transaction and asks a few times before it takes another answer than the expected one as final.
+Before a refusal is counted, the driver calls the ledger without sending and reads the error it names. A step that gives another result than the specification marks the run as failed. Because a public endpoint may hand a request to a node that has not yet seen the latest block, every read is made at the block of the last transaction the driver saw included, and a node behind that block is asked again; the driver also pauses briefly after every transaction.
 
 ## Accounts
 

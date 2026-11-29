@@ -17,6 +17,7 @@ ANVIL_KEY = "0xac0974bec39a17e36ba4a6b4d238ff944bacb478cbed5efcae784d7bf4f2ff80"
 DEPLOYER_ROLE = "controller"
 SETTLE_SECONDS = 1.5  # pause after a transaction on a public network, before the next read
 RETRY_SECONDS = 4     # pause before a read on a public network is asked again
+READ_ATTEMPTS = 30    # how many times such a read is asked before the run stops
 TOP_UP_GAS = 2_000_000  # margin of a top-up, in gas, on a chain that is not a local test chain
 
 OPERATION_TYPES = [
@@ -53,6 +54,33 @@ class Chain:
         self.funding = []
         self.accounts = {}
         self.nonces = {}
+        # Reads are made at a fixed block: the latest block on a local test chain; elsewhere the block
+        # of the last transaction the driver saw included, so that a node behind it cannot answer.
+        self.pin = "latest" if self.local else self.w3.eth.block_number
+
+    # Reads
+
+    def at_pin(self, read):
+        """Runs `read(block)` at the pinned block. On a public network an endpoint may hand the read
+        to a node that has not yet seen that block; such a node answers with an error and the read is
+        asked again. A revert is an answer, not such an error, and is raised at once."""
+        attempts = 1 if self.local else READ_ATTEMPTS
+        for attempt in range(attempts):
+            try:
+                return read(self.pin)
+            except ContractLogicError:
+                raise
+            except (Web3Exception, OSError, ValueError):
+                if attempt == attempts - 1:
+                    raise
+                time.sleep(RETRY_SECONDS)
+
+    def read(self, call, sender=None):
+        """The result of a view call at the pinned block."""
+        return self.at_pin(lambda block: call.call({"from": sender} if sender else {}, block_identifier=block))
+
+    def balance(self, address):
+        return self.at_pin(lambda block: self.w3.eth.get_balance(address, block))
 
     # Accounts
 
@@ -68,7 +96,7 @@ class Chain:
 
     def fees(self):
         """Fee fields of a transaction, and the most a unit of gas can cost under them."""
-        block = self.w3.eth.get_block("latest")
+        block = self.at_pin(lambda pinned: self.w3.eth.get_block(pinned))
         self.block_gas_limit = block["gasLimit"]
         base = block.get("baseFeePerGas")
         if base is None:
@@ -82,7 +110,7 @@ class Chain:
     def fund(self, role, wei):
         """Brings a role account up to an amount from the deployer."""
         account = self.account(role)
-        balance = self.w3.eth.get_balance(account.address)
+        balance = self.balance(account.address)
         if role == DEPLOYER_ROLE:
             if balance < wei:
                 raise SystemExit(f"the deployer holds {balance} wei and its next transaction may cost {wei} wei")
@@ -94,7 +122,7 @@ class Chain:
     def _transfer_gas(self, sender, to):
         """Gas limit of a plain transfer, as the node estimates it: a transfer to an account that
         does not exist yet costs more than one to an account that does where state creation is priced."""
-        return int(self.w3.eth.estimate_gas({"from": sender, "to": to, "value": 1}) * 1.25)
+        return int(self.at_pin(lambda block: self.w3.eth.estimate_gas({"from": sender, "to": to, "value": 1}, block)) * 1.25)
 
     def _transfer(self, sender, to, value, label, role):
         fields, _ = self.fees()
@@ -103,7 +131,7 @@ class Chain:
 
     def _top_up(self, role, account, need, ceiling):
         """Sends a role account what it lacks for its next transaction, and a margin."""
-        if self.w3.eth.get_balance(account.address) >= need:
+        if self.balance(account.address) >= need:
             return
         self.fund(role, need if role == DEPLOYER_ROLE else (10**18 if self.local else need + TOP_UP_GAS * ceiling))
 
@@ -116,7 +144,7 @@ class Chain:
                 continue
             try:
                 fields, ceiling = self.fees()
-                balance = self.w3.eth.get_balance(account.address)
+                balance = self.balance(account.address)
                 if balance <= 21000 * ceiling:
                     continue
                 gas = self._transfer_gas(account.address, self.deployer.address)
@@ -177,7 +205,7 @@ class Chain:
         attempts = 1 if self.local else 4
         for attempt in range(attempts):
             try:
-                return call.estimate_gas({"from": sender})
+                return self.at_pin(lambda block: call.estimate_gas({"from": sender}, block_identifier=block))
             except (ContractLogicError, Web3RPCError, OSError):
                 if attempt == attempts - 1:
                     raise
@@ -206,8 +234,7 @@ class Chain:
             raise RuntimeError(f"{label}: transaction {'0x' + bytes(tx_hash).hex()} failed")
         if not self.local:
             # A public endpoint may answer from a node that has not seen the block yet.
-            while self.w3.eth.block_number < receipt["blockNumber"]:
-                time.sleep(2)
+            self.pin = max(self.pin, receipt["blockNumber"])
             time.sleep(SETTLE_SECONDS)
         record.append({
             "label": label,
@@ -222,7 +249,7 @@ class Chain:
     def refusal(self, role, call):
         """The name of the error a call would be refused with, or None if it would go through."""
         try:
-            call.call({"from": self.account(role).address})
+            self.read(call, self.account(role).address)
         except ContractLogicError as error:
             data = getattr(error, "data", None) or ""
             selector = data[2:10] if isinstance(data, str) and data.startswith("0x") else ""
@@ -231,8 +258,18 @@ class Chain:
 
     # Time
 
+    def latest(self):
+        """The latest block, from a node that has seen at least the pinned block."""
+        while True:
+            block = self.at_pin(lambda pinned: self.w3.eth.get_block("latest"))
+            if self.local or block["number"] >= self.pin:
+                return block
+            time.sleep(2)
+
     def now(self):
-        return self.w3.eth.get_block("latest")["timestamp"]
+        """The time of the pinned block. A request made valid from this time is valid at every block
+        the driver reads at, and in every block that can include its next transaction."""
+        return self.at_pin(lambda pinned: self.w3.eth.get_block(pinned))["timestamp"]
 
     def advance(self, seconds):
         """Lets `seconds` pass: on a local test chain by moving its clock, elsewhere by waiting."""
@@ -241,8 +278,13 @@ class Chain:
             self.w3.provider.make_request("evm_mine", [])
         else:
             deadline = self.now() + seconds
-            while self.now() <= deadline:
+            while True:
+                block = self.latest()
+                if block["timestamp"] > deadline:
+                    break
                 time.sleep(6)
+            # Reads after the wait are made at a block whose time is past the deadline.
+            self.pin = max(self.pin, block["number"])
 
     # Typed data
 

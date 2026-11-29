@@ -137,7 +137,7 @@ class Loop:
         return self.counter
 
     def version(self):
-        return self.registry.functions.scopeOf(self.scope_id).call()[3]
+        return self.chain.read(self.registry.functions.scopeOf(self.scope_id))[3]
 
     def document(self, name, document):
         self.documents[name] = document
@@ -156,7 +156,7 @@ class Loop:
             amounts = {role: (PUBLIC_DEPLOYMENT * deployment + PUBLIC_OTHER * other) * 13 // 10 * ceiling
                        for role, (deployment, other) in LOCAL_GAS.items()}
             budget = sum(amounts.values()) + len(amounts) * FUNDING_GAS * ceiling
-            balance = chain.w3.eth.get_balance(address)
+            balance = chain.balance(address)
             self.say(f"deployer {address}\nfee cap  {ceiling} wei per gas\nbalance  {balance} wei\nbudget   {budget} wei")
             if balance < budget and not self.args.force:
                 raise SystemExit("the deployer balance is below the budget of this run; nothing was sent")
@@ -168,7 +168,7 @@ class Loop:
         self.ledger = chain.deploy("controller", "FHEIFLedger", self.registry.address)
         self.authorizer = chain.deploy("controller", "FHEIFGrantAuthorizer", self.registry.address)
         self.say(f"registry {self.registry.address}\nledger {self.ledger.address}\nauthorizer {self.authorizer.address}")
-        self.check("ledger reads the deployed registry", self.ledger.functions.registry().call() == self.registry.address)
+        self.check("ledger reads the deployed registry", self.chain.read(self.ledger.functions.registry()) == self.registry.address)
 
     def epoch_init(self, epoch):
         holders = self.holders[epoch]
@@ -191,7 +191,7 @@ class Loop:
         evaluation_class = ident(profile["evaluationClass"])
         self.send("controller", self.registry.functions.registerProfile(descriptor, evaluation_class, "example:profile"), "register profile")
         self.profile_id = keccak(encode(["bytes32", "bytes32"], [descriptor, evaluation_class]))
-        stored = self.registry.functions.profileOf(self.profile_id).call()
+        stored = self.chain.read(self.registry.functions.profileOf(self.profile_id))
         self.check("profile identifier binds descriptor and evaluation class", stored[0] == descriptor and stored[1] == evaluation_class,
                    profile["evaluationClass"])
 
@@ -203,12 +203,12 @@ class Loop:
         self.key_context_id = keccak(encode(
             ["uint256", "address", "address", "bytes32", "string"],
             [self.chain.chain_id, self.registry.address, self.address("key-admin"), self.salt, "key-context"]))
-        epoch = self.registry.functions.epochOf(self.key_context_id, 1).call()
+        epoch = self.chain.read(self.registry.functions.epochOf(self.key_context_id, 1))
         self.check("key epoch 1 is active with every holder in the quorum", EPOCH_STATUS[epoch[4]] == "ACTIVE" and epoch[2] == 3 and epoch[3] == 3)
         self.check("the controller of the key context holds no share",
-                   not self.registry.functions.isHolder(self.key_context_id, 1, self.address("key-admin")).call())
+                   not self.chain.read(self.registry.functions.isHolder(self.key_context_id, 1, self.address("key-admin"))))
         self.check("the executor holds no share",
-                   not self.registry.functions.isHolder(self.key_context_id, 1, self.address("executor")).call())
+                   not self.chain.read(self.registry.functions.isHolder(self.key_context_id, 1, self.address("executor"))))
 
         policy = load_example("policy.json")
         self.send("controller", self.registry.functions.createScope(
@@ -232,7 +232,7 @@ class Loop:
                 ["bytes32", "bytes32", "bytes32", "bytes32", "bytes32"],
                 [self.scope_id, program_hash, output_hash, self.key_context_id, keccak(b"".join(classes))]))
             self.check(f"view {name} is defined under its derived identifier",
-                       self.registry.functions.viewOf(self.views[name]).call()[1] == program_hash)
+                       self.chain.read(self.registry.functions.viewOf(self.views[name]))[1] == program_hash)
 
         grants = [
             ("supplier-a", "submit-input", common.CLASS_QUOTE, ZERO),
@@ -280,7 +280,7 @@ class Loop:
             ["address", "bytes32", "bytes32", "uint32", "bytes32", "bytes32", "uint8", "bytes32", "uint256"],
             [self.ledger.address, self.scope_id, self.key_context_id, epoch, class_id, commitment, 1,
              b"\x00" * 12 + bytes.fromhex(self.address(role)[2:]), 0]))
-        stored = self.ledger.functions.objectOf(object_id).call()
+        stored = self.chain.read(self.ledger.functions.objectOf(object_id))
         self.check(f"input {key} is an accepted object under its derived identifier", stored[5] == commitment and stored[10] == 2)
         self.objects[key] = {"id": object_id, "commitment": commitment, "epoch": epoch}
         self.send(role, self.ledger.functions.recordEvidence(
@@ -307,7 +307,7 @@ class Loop:
         """Request, blind execution, re-execution by another account, acceptance."""
         request = self.operation_request(program, view, output_class, inputs, epoch)
         as_tuple = tuple(request[field] for field in OPERATION_FIELDS)
-        operation_id = self.ledger.functions.hashOperationRequest(as_tuple).call()
+        operation_id = self.chain.read(self.ledger.functions.hashOperationRequest(as_tuple))
         if signed:
             signable = self.chain.typed(self.ledger.address, "OperationRequest", request)
             self.check("typed-data digest computed off the ledger equals the operation identifier", self.chain.digest(signable) == operation_id)
@@ -317,7 +317,7 @@ class Loop:
             self.send("client", self.ledger.functions.requestOperation(as_tuple), f"request {program}")
 
         # The executor acts on what the ledger admitted and fetches its inputs by commitment.
-        admitted = self.ledger.functions.operationOf(operation_id).call()
+        admitted = self.chain.read(self.ledger.functions.operationOf(operation_id))
         assert OPERATION_STATUS[admitted[1]] == "ADMITTED"
         input_paths = []
         for input_key in inputs:
@@ -328,7 +328,7 @@ class Loop:
         commitment = self.store.put_file(path)
         self.send("executor", self.ledger.functions.submitResult(
             operation_id, [(commitment, self.store.locator(commitment))]), f"submit result {program}")
-        object_id = self.ledger.functions.operationOf(operation_id).call()[3][0]
+        object_id = self.chain.read(self.ledger.functions.operationOf(operation_id))[3][0]
         expected_id = keccak(encode(
             ["address", "bytes32", "bytes32", "uint32", "bytes32", "bytes32", "uint8", "bytes32", "uint256"],
             [self.ledger.address, self.scope_id, self.key_context_id, epoch, output_class, commitment, 2, operation_id, 0]))
@@ -345,12 +345,12 @@ class Loop:
 
         # The client accepts only on that evidence, from an account that is not the executor.
         supported = False
-        for index in range(self.ledger.functions.evidenceCount(operation_id).call()):
-            item = self.ledger.functions.evidenceAt(operation_id, index).call()
+        for index in range(self.chain.read(self.ledger.functions.evidenceCount(operation_id))):
+            item = self.chain.read(self.ledger.functions.evidenceAt(operation_id, index))
             supported |= item[0] == PROP["operation-correct"] and item[1] == MECH["re-execution"] and item[2] != self.address("executor")
         assert supported
         self.send("client", self.ledger.functions.acceptResult(operation_id), f"accept result {program}")
-        stored = self.ledger.functions.objectOf(object_id).call()
+        stored = self.chain.read(self.ledger.functions.objectOf(object_id))
         assert stored[10] == 2 and stored[8] == request["policyVersion"]
         self.objects[key] = {"id": object_id, "commitment": commitment, "epoch": epoch, "operation": operation_id}
         return operation_id
@@ -377,17 +377,17 @@ class Loop:
 
     def request_disclosure(self, request, label, role=None):
         as_tuple = tuple(request[field] for field in DISCLOSURE_FIELDS)
-        disclosure_id = self.ledger.functions.hashDisclosureRequest(as_tuple).call()
+        disclosure_id = self.chain.read(self.ledger.functions.hashDisclosureRequest(as_tuple))
         sender = role or next(r for r in ROLES if self.address(r) == request["requester"])
         self.send(sender, self.ledger.functions.requestDisclosure(as_tuple), label)
         return disclosure_id, as_tuple
 
     def status(self, disclosure_id):
-        return DISCLOSURE_STATUS[self.ledger.functions.disclosureOf(disclosure_id).call()[1]]
+        return DISCLOSURE_STATUS[self.chain.read(self.ledger.functions.disclosureOf(disclosure_id))[1]]
 
     def contribute(self, disclosure_id, object_key, holder, audience):
         """One holder: ask the ledger, attest on the ledger, and only then contribute, sealed to the audience."""
-        releasable, _ = self.ledger.functions.isReleasable(disclosure_id).call()
+        releasable, _ = self.chain.read(self.ledger.functions.isReleasable(disclosure_id))
         if not releasable:
             return None
         self.send(holder, self.ledger.functions.attestRelease(disclosure_id), f"{holder} attests release")
@@ -433,7 +433,7 @@ class Loop:
         self.operate("state-2", "cap-check", None, common.CLASS_STATE_TWO, ["state-1", "cap"])
         for name in ("client", "supplier-a", "supplier-b", "public"):
             self.operate(f"view-{name}", f"view-{name}", name, common.CLASS_VIEW, ["state-2"])
-        requested = self.ledger.events.DisclosureRequested().get_logs(from_block=self.first_block)
+        requested = self.ledger.events.DisclosureRequested().get_logs(from_block=self.first_block, to_block=self.chain.pin)
         self.check("three rounds ran with no disclosure requested in between", len(requested) == 0 and len(self.objects) == 9)
         if self.backend.live:
             self.check("the processes that computed were given no share",
@@ -586,7 +586,7 @@ class Loop:
         ledger = self.ledger.functions
         operation = self.operation_request("view-public", "public", common.CLASS_VIEW, ["state-2"], 1)
         as_tuple = tuple(operation[f] for f in OPERATION_FIELDS)
-        operation_id = ledger.hashOperationRequest(as_tuple).call()
+        operation_id = self.chain.read(ledger.hashOperationRequest(as_tuple))
         self.send("client", ledger.requestOperation(as_tuple), "request an operation under version 1")
         request = self.disclosure_request("view-client", "client", "client", "client")
         disclosure_id, _ = self.request_disclosure(request, "request a release under version 1")
@@ -598,7 +598,7 @@ class Loop:
         self.refused("the operation admitted under version 1 can no longer take a result", "executor",
                      ledger.submitResult(operation_id, [(keccak(b"late"), "")]), "PolicyVersionMismatch")
         self.send("relayer", ledger.expireOperation(operation_id), "anybody ends the stranded operation")
-        self.check("the stranded operation ends expired", OPERATION_STATUS[ledger.operationOf(operation_id).call()[1]] == "EXPIRED")
+        self.check("the stranded operation ends expired", OPERATION_STATUS[self.chain.read(ledger.operationOf(operation_id))[1]] == "EXPIRED")
         self.refused("the release requested under version 1 can no longer proceed", "supplier-a",
                      ledger.attestRelease(disclosure_id), "NotReleasable", "policy-superseded")
         self.send("relayer", ledger.refuseDisclosure(disclosure_id, ZERO), "anybody closes the stranded release")
@@ -613,13 +613,13 @@ class Loop:
         self.say("key ceremony of epoch 2: supplier A, client, supplier D")
         init = self.epoch_init(2)
         self.send("key-admin", self.registry.functions.openEpoch(self.key_context_id, init, 1), "open key epoch 2, earlier objects retained")
-        one = self.registry.functions.epochOf(self.key_context_id, 1).call()
-        two = self.registry.functions.epochOf(self.key_context_id, 2).call()
+        one = self.chain.read(self.registry.functions.epochOf(self.key_context_id, 1))
+        two = self.chain.read(self.registry.functions.epochOf(self.key_context_id, 2))
         self.check("epoch 1 is retired and epoch 2 is active with other key material",
                    EPOCH_STATUS[one[4]] == "RETIRED" and EPOCH_STATUS[two[4]] == "ACTIVE" and one[0] != two[0])
         self.check("supplier B is a holder of epoch 1 and not of epoch 2",
-                   self.registry.functions.isHolder(self.key_context_id, 1, self.address("supplier-b")).call()
-                   and not self.registry.functions.isHolder(self.key_context_id, 2, self.address("supplier-b")).call())
+                   self.chain.read(self.registry.functions.isHolder(self.key_context_id, 1, self.address("supplier-b")))
+                   and not self.chain.read(self.registry.functions.isHolder(self.key_context_id, 2, self.address("supplier-b"))))
         for subject, capability, resource in (("supplier-d", "submit-input", ZERO), ("supplier-d", "request-disclosure", self.views["supplier-b"]),
                                               ("supplier-d", "receive-view", self.views["supplier-b"])):
             self.grant(subject, capability, common.CLASS_QUOTE if capability == "submit-input" else ZERO, resource)
@@ -685,8 +685,8 @@ class Loop:
         commitment = keccak(encode(["bytes32", "bytes32"], [record_hash, salt]))
         self.send("auditor", self.ledger.functions.anchorRecord(self.scope_id, KIND_DISCLOSURE_RECORD, commitment), "anchor a committed record")
         self.check("the commitment opens with its salt and with no other",
-                   self.ledger.functions.verifyRecordOpening(commitment, record_hash, salt).call()
-                   and not self.ledger.functions.verifyRecordOpening(commitment, record_hash, keccak(salt)).call())
+                   self.chain.read(self.ledger.functions.verifyRecordOpening(commitment, record_hash, salt))
+                   and not self.chain.read(self.ledger.functions.verifyRecordOpening(commitment, record_hash, keccak(salt))))
         self.refused("an account without the capability anchors nothing", "relayer",
                      self.ledger.functions.anchorRecord(self.scope_id, KIND_DISCLOSURE_RECORD, keccak(b"c")), "NotAuthorized")
 

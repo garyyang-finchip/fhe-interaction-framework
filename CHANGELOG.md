@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.1.4 (2026-11-29)
+
+Chain driver, for the run on a public network. No change to the specification, the contracts, the vectors or the recorded run.
+
+- On a public network every read (view calls, gas estimates, refusal checks, balances, logs) is made at the block of the last transaction the driver saw included, and not at "latest". A node behind that block answers with an error and the read is asked again, up to 30 times. A first run on Sepolia stopped when such a node answered a read with `UnknownSubject`: it did not yet know a subject that the run had just created.
+
 ## 0.1.3 (2026-11-29)
 
 Number 8525 assigned by an editor in the pull request. No change to the text of the specification beyond its number and links, and none to the contracts, the vectors or the recorded run.

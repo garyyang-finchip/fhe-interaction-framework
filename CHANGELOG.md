@@ -1,5 +1,13 @@
 # Changelog
 
+## 0.2.1 (2026-12-01)
+
+Sepolia evidence for revision 0.2.0. No change to the specification, the contracts, the vectors or the driver.
+
+- The local run `20261201-local` was replayed on Sepolia against freshly deployed contracts: 80 of 80 checks, 146 transactions in blocks 12249515 to 12249684, 157,916,134 gas. `FHEIFRegistry` 0x41b126463FAc97eB2B612950482c13d232Ac4cdA, `FHEIFLedger` 0x6495168C35C874121Db12311F91e2DC2596Ed38b, `FHEIFGrantAuthorizer` 0xc0db30b7dD6287ecBFBdAf3d7B7Dac3227ea0C2E. The checks of the release rule hold on Sepolia: no holder contributes before `RELEASED`, and the auditor holds nothing after the revocation.
+- `deployments/sepolia/evidence.json` and the key material documents of the run are replaced; the key access documents and the second policy version are unchanged. `docs/sepolia-evidence.md` describes the new run and keeps the run of 2026-11-29, whose contracts are superseded, and the first attempt.
+- README and the text of the discussion topic refer to the new deployment.
+
 ## 0.2.0 (2026-12-01)
 
 Release rule, after review on the discussion topic. No contract, interface or transaction changes; the deployed bytecode is identical.

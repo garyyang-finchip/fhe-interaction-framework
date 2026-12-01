@@ -8,11 +8,11 @@ FHE-IF fixes how the objects of such an interaction are identified, bound to eac
 
 | | |
 | --- | --- |
-| Status | Draft, version 0.2.0 |
+| Status | Draft, version 0.2.1 |
 | Specification | [ERCS/erc-8525.md](ERCS/erc-8525.md), ERC-8525 |
 | Pull request | [ethereum/ERCs#2239](https://github.com/ethereum/ERCs/pull/2239) |
 | Discussion | [Ethereum Magicians, topic 30542](https://ethereum-magicians.org/t/erc-8525-fhe-interaction-framework-fhe-if/30542) |
-| Sepolia | `FHEIFRegistry` 0xD88620Cba11BEf4DBA65C3fa7Cb81E7753AC8B8b, `FHEIFLedger` 0x3b625A50134b77bF9C22FF09e7089659fDC06841, `FHEIFGrantAuthorizer` 0x3b626279BEf96Ad34F2E0Ad1b85192679fe8f6C7; see [docs/sepolia-evidence.md](docs/sepolia-evidence.md) |
+| Sepolia | `FHEIFRegistry` 0x41b126463FAc97eB2B612950482c13d232Ac4cdA, `FHEIFLedger` 0x6495168C35C874121Db12311F91e2DC2596Ed38b, `FHEIFGrantAuthorizer` 0xc0db30b7dD6287ecBFBdAf3d7B7Dac3227ea0C2E; see [docs/sepolia-evidence.md](docs/sepolia-evidence.md) |
 | Requires | ERC-165, EIP-712, ERC-1271 |
 | Author | Gary Yang ([@garyyang-finchip](https://github.com/garyyang-finchip)) |
 | License | CC0-1.0 |
@@ -98,11 +98,11 @@ Two suppliers each submit a quote and a client submits a cap, all encrypted as 1
 
 The case goes on through the refusals and changes the specification describes: a request for somebody else's view, a replayed request, a view asked for under another view, a wrong policy version, key context or key epoch, a second scope reaching for the objects of the first, a foreign signature; a release that needs two approvals and is stopped by a revocation between two attestations; expiry; a paused scope; a new policy version that strands what was in flight; and a supplier that leaves, after which a new key epoch is generated without it.
 
-It is run end to end by `backend/loop.py`. The record of the local run is [deployments/anvil/evidence.json](deployments/anvil/evidence.json), described in [docs/local-evidence.md](docs/local-evidence.md): 81 checks, 146 transactions, 84 role processes, under the release rule of revision 0.2.0, in which holders contribute only once the disclosure is `RELEASED`. The same case was replayed on Sepolia on 2026-11-29 from the run made under revision 0.1.x: 77 checks, 146 transactions; see [docs/sepolia-evidence.md](docs/sepolia-evidence.md). A replay of the new run on Sepolia is to follow.
+It is run end to end by `backend/loop.py`. The record of the local run is [deployments/anvil/evidence.json](deployments/anvil/evidence.json), described in [docs/local-evidence.md](docs/local-evidence.md): 81 checks, 146 transactions, 84 role processes, under the release rule of revision 0.2.0, in which holders contribute only once the disclosure is `RELEASED`. The same case was replayed on Sepolia on 2026-12-01 from that run: 80 checks, 146 transactions; see [docs/sepolia-evidence.md](docs/sepolia-evidence.md).
 
 ## Gas
 
-Measured on a local node with the gas rules in force before state creation was repriced (EIP-8037, which Sepolia has used since October 2026). On Sepolia the three deployments used 7.09 times and the other transactions 3.24 times the gas below, 157,915,978 for the whole case; see [docs/sepolia-evidence.md](docs/sepolia-evidence.md). The evidence run takes its limits from the node.
+Measured on a local node with the gas rules in force before state creation was repriced (EIP-8037, which Sepolia has used since October 2026). On Sepolia the three deployments used 7.09 times and the other transactions 3.24 times the gas below, 157,916,134 for the whole case; see [docs/sepolia-evidence.md](docs/sepolia-evidence.md). The evidence run takes its limits from the node.
 
 | Operation | Gas |
 | --- | --- |
@@ -130,15 +130,15 @@ Measured on a local node with the gas rules in force before state creation was r
 
 ## Deployments
 
-Sepolia, chain id 11155111, deployed on 2026-11-29 by `0xd117239736c622C966AF3a99aA5643C7d100155F`:
+Sepolia, chain id 11155111, deployed on 2026-12-01 by `0xd117239736c622C966AF3a99aA5643C7d100155F`:
 
 | Contract | Address |
 | --- | --- |
-| `FHEIFRegistry` | [0xD88620Cba11BEf4DBA65C3fa7Cb81E7753AC8B8b](https://eth-sepolia.blockscout.com/address/0xD88620Cba11BEf4DBA65C3fa7Cb81E7753AC8B8b) |
-| `FHEIFLedger` | [0x3b625A50134b77bF9C22FF09e7089659fDC06841](https://eth-sepolia.blockscout.com/address/0x3b625A50134b77bF9C22FF09e7089659fDC06841) |
-| `FHEIFGrantAuthorizer` | [0x3b626279BEf96Ad34F2E0Ad1b85192679fe8f6C7](https://eth-sepolia.blockscout.com/address/0x3b626279BEf96Ad34F2E0Ad1b85192679fe8f6C7) |
+| `FHEIFRegistry` | [0x41b126463FAc97eB2B612950482c13d232Ac4cdA](https://eth-sepolia.blockscout.com/address/0x41b126463FAc97eB2B612950482c13d232Ac4cdA) |
+| `FHEIFLedger` | [0x6495168C35C874121Db12311F91e2DC2596Ed38b](https://eth-sepolia.blockscout.com/address/0x6495168C35C874121Db12311F91e2DC2596Ed38b) |
+| `FHEIFGrantAuthorizer` | [0xc0db30b7dD6287ecBFBdAf3d7B7Dac3227ea0C2E](https://eth-sepolia.blockscout.com/address/0xc0db30b7dD6287ecBFBdAf3d7B7Dac3227ea0C2E) |
 
-The matching case was run against them as a replay of the recorded steps of the local run of revision 0.1.x: 77 of 77 checks, 146 transactions in blocks 12235135 to 12235300. Nothing was computed during that run. Revision 0.2.0 changes no contract and no transaction, only when holders contribute off the ledger; a replay of its recorded run on Sepolia is to follow. Record in [deployments/sepolia/evidence.json](deployments/sepolia/evidence.json), account in [docs/sepolia-evidence.md](docs/sepolia-evidence.md), method in [docs/sepolia-runbook.md](docs/sepolia-runbook.md).
+The matching case was run against them as a replay of the recorded steps of the local run of revision 0.2.0: 80 of 80 checks, 146 transactions in blocks 12249515 to 12249684. Nothing was computed during that run. The contracts of the earlier run of 2026-11-29, under revision 0.1.x, are superseded; they are listed in the account of the run. Record in [deployments/sepolia/evidence.json](deployments/sepolia/evidence.json), account in [docs/sepolia-evidence.md](docs/sepolia-evidence.md), method in [docs/sepolia-runbook.md](docs/sepolia-runbook.md).
 
 ## Documents
 

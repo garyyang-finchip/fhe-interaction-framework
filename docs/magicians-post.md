@@ -12,7 +12,7 @@ Title:
 ERC-8525: FHE Interaction Framework (FHE-IF)
 ```
 
-Body, everything below the line. It is the text of the first post with the pull request link added at the end of the Reference implementation section on the same day, and the Sepolia deployment added before it on 2026-11-29.
+Body, everything below the line. It is the text of the first post with the pull request link added at the end of the Reference implementation section on the same day, and the Sepolia deployment added before it on 2026-11-29 and replaced on 2026-12-01.
 
 ---
 
@@ -78,11 +78,11 @@ https://github.com/garyyang-finchip/fhe-interaction-framework
 
 The record of that run states what it does not show: all roles were processes on one machine, inputs were not proven well formed, partial decryptions were not proven correct, and no conversion between key epochs was performed.
 
-Sepolia deployment, 2026-11-29, with the same case replayed against it from the recorded steps of that run (146 transactions, blocks 12235135 to 12235300; 77 of 77 checks with the result the specification gives; nothing computed during the replay):
+Sepolia deployment, 2026-12-01, with the same case replayed against it from the recorded steps of the run of revision 0.2.0 (146 transactions, blocks 12249515 to 12249684; 80 of 80 checks with the result the specification gives; nothing computed during the replay):
 
-- `FHEIFRegistry`: https://eth-sepolia.blockscout.com/address/0xD88620Cba11BEf4DBA65C3fa7Cb81E7753AC8B8b
-- `FHEIFLedger`: https://eth-sepolia.blockscout.com/address/0x3b625A50134b77bF9C22FF09e7089659fDC06841
-- `FHEIFGrantAuthorizer`: https://eth-sepolia.blockscout.com/address/0x3b626279BEf96Ad34F2E0Ad1b85192679fe8f6C7
+- `FHEIFRegistry`: https://eth-sepolia.blockscout.com/address/0x41b126463FAc97eB2B612950482c13d232Ac4cdA
+- `FHEIFLedger`: https://eth-sepolia.blockscout.com/address/0x6495168C35C874121Db12311F91e2DC2596Ed38b
+- `FHEIFGrantAuthorizer`: https://eth-sepolia.blockscout.com/address/0xc0db30b7dD6287ecBFBdAf3d7B7Dac3227ea0C2E
 - Record, addresses, phases and cost: https://github.com/garyyang-finchip/fhe-interaction-framework/blob/main/docs/sepolia-evidence.md
 
 Pull request: https://github.com/ethereum/ERCs/pull/2239

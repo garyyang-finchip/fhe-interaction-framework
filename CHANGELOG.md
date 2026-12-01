@@ -1,5 +1,16 @@
 # Changelog
 
+## 0.2.0 (2026-12-01)
+
+Release rule, after review on the discussion topic. No contract, interface or transaction changes; the deployed bytecode is identical.
+
+- A holder contributes only once the disclosure is `RELEASED`, that is, after the attestation that completes the release quorum is included, and never to a disclosure that is `REFUSED` or `EXPIRED`. Until 0.1.x a holder contributed after its own attestation, so a revocation between the first and the last attestation stopped the record while a contribution was already with the audience. The specification changes in the holder rules of the release, the table of disclosure states, the rationale, the audit test case and the finality consideration.
+- Security Considerations: a new paragraph on departed holders, who keep their shares of the epochs they held.
+- `IFHEIFLedger`: the note on `attestRelease` says that holders contribute only after the quorum. Comment only; the interface identifier and the bytecode are unchanged.
+- One test more: the release event is emitted by the attestation that completes the quorum and by no other (133 tests).
+- The reference backend attests for every holder, then contributes once the disclosure is `RELEASED`. The audit case now ends with no contribution delivered, and the holder that attested to a request that expired contributed nothing.
+- New local run `20261201-local` with the threshold BFV backend: 81 checks, 146 transactions, 84 role processes. The example key material of epoch 1 and its vector follow the new run.
+
 ## 0.1.5 (2026-11-29)
 
 Sepolia evidence. No change to the specification, the contracts, the vectors or the driver.

@@ -28,7 +28,7 @@ Every step of a role runs as an operating-system process of its own (`fheif/work
 | `execute` | the context and the joint evaluation key | an executor, and an account that re-executes |
 | `fuse` | the context and the contributions it was given | an audience |
 
-A holder's contribution to a release is sealed to the delivery key of the audience (`fheif/delivery.py`, NaCl sealed boxes); the hash of that key is part of the disclosure request.
+A holder attests first and contributes only once the disclosure is `RELEASED`, that is, after the attestation that completes the quorum. Its contribution is sealed to the delivery key of the audience (`fheif/delivery.py`, NaCl sealed boxes); the hash of that key is part of the disclosure request.
 
 Re-execution compares object bytes: evaluation is deterministic for a fixed library version, context, evaluation key, inputs and program, which is the equivalence rule the profile declares.
 

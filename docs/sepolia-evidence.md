@@ -1,5 +1,7 @@
 # Sepolia evidence run of 2026-11-29
 
+This run replays the local run of revision 0.1.x, in which a holder contributed right after its own attestation. Revision 0.2.0 has holders contribute only once the disclosure is `RELEASED`. The contracts and the 146 transactions are the same under both; the checks of the audit and expiry cases differ. A replay of the run of revision 0.2.0 is to follow and will replace this account.
+
 The reference implementation was deployed on Sepolia and the matching case of the specification was run against it end to end (`bash scripts/evidence-run.sh sepolia`, revision 0.1.4). The record is [deployments/sepolia/evidence.json](../deployments/sepolia/evidence.json).
 
 The run is a replay. The local run of 2026-11-28 ([local-evidence.md](local-evidence.md)) computed on ciphertexts with the threshold BFV backend and recorded every step of that backend. This run sent the same requests, results, approvals, attestations and records against freshly deployed contracts, with the commitments of the recorded objects. Nothing was encrypted, evaluated or decrypted during it. It shows what the ledger does on a public network; what it says about cryptography is what the recorded run says.

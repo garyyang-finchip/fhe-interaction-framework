@@ -2,6 +2,7 @@
 pragma solidity ^0.8.20;
 
 import "./FHEIFBase.sol";
+import {Vm} from "forge-std/Vm.sol";
 
 contract FHEIFDisclosuresTest is FHEIFBase {
     bytes32 internal state;
@@ -37,6 +38,32 @@ contract FHEIFDisclosuresTest is FHEIFBase {
         ledger.attestRelease(id);
         assertEq(uint8(ledger.disclosureOf(id).status), uint8(DisclosureStatus.RELEASED));
         assertEq(ledger.disclosureOf(id).attestations, 3);
+    }
+
+    // Holders contribute only once the disclosure is RELEASED: the ledger marks that moment with one
+    // event, emitted by the attestation that completes the quorum and by no other.
+    function test_ReleasedIsSignalledOnlyByTheAttestationThatCompletesTheQuorum() public {
+        bytes32 id = _request(_disclosure(viewObject, clientView, client, client));
+        bytes32 released = keccak256("DisclosureReleased(bytes32)");
+        address[3] memory holders = [supplierA, supplierB, client];
+        for (uint256 i = 0; i < holders.length; i++) {
+            vm.recordLogs();
+            vm.prank(holders[i]);
+            ledger.attestRelease(id);
+            Vm.Log[] memory logs = vm.getRecordedLogs();
+            bool signalled = false;
+            for (uint256 j = 0; j < logs.length; j++) {
+                if (logs[j].topics[0] == released) {
+                    assertEq(logs[j].topics[1], id);
+                    signalled = true;
+                }
+            }
+            assertEq(signalled, i == holders.length - 1);
+            assertEq(
+                uint8(ledger.disclosureOf(id).status),
+                uint8(i == holders.length - 1 ? DisclosureStatus.RELEASED : DisclosureStatus.AUTHORIZED)
+            );
+        }
     }
 
     function test_OnlyHoldersOfTheEpochAttest() public {

@@ -385,12 +385,19 @@ class Loop:
     def status(self, disclosure_id):
         return DISCLOSURE_STATUS[self.chain.read(self.ledger.functions.disclosureOf(disclosure_id))[1]]
 
-    def contribute(self, disclosure_id, object_key, holder, audience):
-        """One holder: ask the ledger, attest on the ledger, and only then contribute, sealed to the audience."""
+    def attest(self, disclosure_id, holder):
+        """One holder asks the ledger and, if the release can proceed now, attests that it will contribute."""
         releasable, _ = self.chain.read(self.ledger.functions.isReleasable(disclosure_id))
         if not releasable:
-            return None
+            return False
         self.send(holder, self.ledger.functions.attestRelease(disclosure_id), f"{holder} attests release")
+        return True
+
+    def deliver(self, disclosure_id, object_key, holder, audience):
+        """One holder contributes, sealed to the audience, and only once the disclosure is RELEASED: once the
+        attestation that completes the quorum of the epoch is on the ledger. Before that it contributes nothing."""
+        if self.status(disclosure_id) != "RELEASED":
+            return None
         item = self.objects[object_key]
         index = self.holders[item["epoch"]].index(holder)
         path = self.backend.partial(holder, index, item["epoch"], self.store.path(item["commitment"]))
@@ -410,13 +417,19 @@ class Loop:
         return self.backend.fuse(audience, epoch, paths, length, len(self.holders[epoch]))
 
     def release(self, disclosure_id, object_key, audience, length):
+        """Every holder of the epoch attests; nobody contributes until the last attestation has made the
+        disclosure RELEASED; then every holder contributes and the audience combines the contributions."""
         item = self.objects[object_key]
-        contributions = []
-        for holder in self.holders[item["epoch"]]:
-            contribution = self.contribute(disclosure_id, object_key, holder, audience)
-            assert contribution is not None
-            contributions.append(contribution)
+        holders = self.holders[item["epoch"]]
+        self.release_trace = []
+        for position, holder in enumerate(holders):
+            assert self.attest(disclosure_id, holder)
+            # Before the last attestation a holder that tries to contribute finds the release incomplete.
+            early = self.deliver(disclosure_id, object_key, holder, audience) if position < len(holders) - 1 else None
+            self.release_trace.append((self.status(disclosure_id), early is not None))
         assert self.status(disclosure_id) == "RELEASED"
+        contributions = [self.deliver(disclosure_id, object_key, holder, audience) for holder in holders]
+        assert all(contribution is not None for contribution in contributions)
         return self.open_contributions(contributions, audience, item["epoch"], length), contributions
 
     # The run
@@ -459,6 +472,10 @@ class Loop:
             results[name] = values
             self.check(f"{name} view decrypts to what the program gives on the plain inputs", values == expected, str(values))
             if name == "client":
+                trace = self.release_trace
+                self.check("the release completes at the third attestation and no holder contributes before",
+                           [state for state, _ in trace] == ["AUTHORIZED", "AUTHORIZED", "RELEASED"]
+                           and [delivered for _, delivered in trace[:2]] == [False, False], str(trace))
                 partial_set = self.open_contributions(contributions[:2], "client", 1, len(expected))
                 self.check("two of three contributions do not give the plaintext", partial_set != expected)
         deal, a_won = results["client"][0], results["client"][1]
@@ -537,17 +554,20 @@ class Loop:
         self.send("controller", ledger.approveDisclosure(disclosure_id), "controller approves the audit release")
         self.send("client", ledger.approveDisclosure(disclosure_id), "client approves the audit release")
         self.check("two approvals authorize the audit release", self.status(disclosure_id) == "AUTHORIZED")
-        first = self.contribute(disclosure_id, "state-2", "supplier-a", "auditor")
+        attested = self.attest(disclosure_id, "supplier-a")
+        early = self.deliver(disclosure_id, "state-2", "supplier-a", "auditor")
+        self.check("the first holder attests and contributes nothing while the release is incomplete",
+                   attested and early is None and self.status(disclosure_id) == "AUTHORIZED")
         revoked = self.grants[("auditor", "receive-view", bytes(self.views["audit"]))]
         self.send("controller", self.authorizer.functions.revoke(revoked), "controller revokes the auditor's grant")
         self.refused("after the revocation the next holder's attestation is refused", "supplier-b",
                      ledger.attestRelease(disclosure_id), "NotReleasable", "not-authorized")
-        withheld = self.contribute(disclosure_id, "state-2", "supplier-b", "auditor")
-        self.check("the next holder asks the ledger and withholds its contribution", withheld is None)
-        alone = self.open_contributions([first], "auditor", 1, 1)
-        self.check("one contribution of three gives the auditor no plaintext", alone != expected)
+        withheld = self.attest(disclosure_id, "supplier-b")
+        self.check("the next holder asks the ledger and does not attest", withheld is False)
         self.send("relayer", ledger.refuseDisclosure(disclosure_id, ZERO), "anybody closes the stopped release")
         self.check("the stopped release ends refused and is never released", self.status(disclosure_id) == "REFUSED")
+        delivered = [self.deliver(disclosure_id, "state-2", holder, "auditor") for holder in self.holders[1]]
+        self.check("no holder contributed, so the auditor holds nothing", delivered == [None, None, None])
 
         # Granted again and asked again, the audit release goes through.
         self.grant("auditor", "receive-view", common.CLASS_STATE_TWO, self.views["audit"])
@@ -558,15 +578,17 @@ class Loop:
         values, _ = self.release(disclosure_id, "state-2", "auditor", 1)
         self.check("the auditor receives the state as it is", values == expected, str(values))
 
-        # Expiry between the first contribution and the second.
+        # Expiry between the first attestation and the second.
         request = self.disclosure_request("view-supplier-a", "supplier-a", "supplier-a", "supplier-a", valid_for=self.short)
         disclosure_id, _ = self.request_disclosure(request, "supplier A requests its view with a short window")
-        self.contribute(disclosure_id, "view-supplier-a", "supplier-a", "supplier-a")
+        self.attest(disclosure_id, "supplier-a")
         self.chain.advance(self.short + 5)
         self.refused("after the window the next holder's attestation is refused", "supplier-b",
                      ledger.attestRelease(disclosure_id), "NotReleasable", "expired")
         self.send("relayer", ledger.expireDisclosure(disclosure_id), "anybody marks the request expired")
         self.check("the request ends expired", self.status(disclosure_id) == "EXPIRED")
+        self.check("the holder that attested contributed nothing to the expired request",
+                   self.deliver(disclosure_id, "view-supplier-a", "supplier-a", "supplier-a") is None)
 
         # Pause and resume.
         request = self.disclosure_request("view-public", "public", "public", "client")

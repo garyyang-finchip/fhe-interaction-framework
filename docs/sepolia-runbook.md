@@ -2,7 +2,7 @@
 
 The run deploys the reference registry, ledger and example authorizer on Sepolia and sends the transactions of the matching case against them. It ends by writing `deployments/sepolia/evidence.json`.
 
-It is a replay. The local run of 2026-11-28 ([local-evidence.md](local-evidence.md)) computed on ciphertexts with the threshold BFV backend and recorded every step of that backend in `deployments/anvil/artifacts.json`. The Sepolia run takes the objects of that run by their commitments and sends the same requests, results, approvals, attestations and records. Nothing is encrypted, evaluated or decrypted during it, so it needs no encryption library and runs on a small server.
+It is a replay. The local run ([local-evidence.md](local-evidence.md)) computed on ciphertexts with the threshold BFV backend and recorded every step of that backend in `deployments/anvil/artifacts.json`. The Sepolia run takes the objects of that run by their commitments and sends the same requests, results, approvals, attestations and records. Nothing is encrypted, evaluated or decrypted during it, so it needs no encryption library and runs on a small server.
 
 What the Sepolia run shows is therefore what the ledger does on a public network: every admission, refusal, authorization and release with the result the specification gives, at public addresses, under the gas rules of that network. What it says about cryptography is what the recorded run says, and its record states this in its own words.
 
@@ -83,7 +83,7 @@ nohup bash scripts/evidence-run.sh sepolia > ~/fheif-run.log 2>&1 &
 tail -f ~/fheif-run.log
 ```
 
-`Ctrl-C` ends the `tail` and not the run. The run takes about fifty minutes. It prints one line per check as it goes and ends with a line of the form `77 of 77 checks passed, 146 transactions, ...`.
+`Ctrl-C` ends the `tail` and not the run. The run takes about fifty minutes. It prints one line per check as it goes and ends with a line of the form `80 of 80 checks passed, 146 transactions, ...`.
 
 The record is `deployments/sepolia/evidence.json`. To copy it out of a terminal, the driver also writes it as a few short text parts, compressed and with a hash, and names them at the end of the log. Print them one at a time and keep each of them whole:
 

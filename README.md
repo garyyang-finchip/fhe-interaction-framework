@@ -8,7 +8,7 @@ FHE-IF fixes how the objects of such an interaction are identified, bound to eac
 
 | | |
 | --- | --- |
-| Status | Draft, version 0.1.5 |
+| Status | Draft, version 0.2.0 |
 | Specification | [ERCS/erc-8525.md](ERCS/erc-8525.md), ERC-8525 |
 | Pull request | [ethereum/ERCs#2239](https://github.com/ethereum/ERCs/pull/2239) |
 | Discussion | [Ethereum Magicians, topic 30542](https://ethereum-magicians.org/t/erc-8525-fhe-interaction-framework-fhe-if/30542) |
@@ -72,7 +72,7 @@ Requires [Foundry](https://github.com/foundry-rs/foundry) (tested with 1.7.1) an
 
 ```sh
 bash scripts/setup.sh                              # forge-std into lib/, a Python environment into .venv/
-forge test                                         # 132 tests in 8 suites
+forge test                                         # 133 tests in 8 suites
 .venv/bin/python tools/vectors.py --check          # the vectors are what the definitions give
 .venv/bin/python scripts/make-filing-package.py --check   # the specification against the files it quotes
 bash scripts/evidence-run.sh replay                # the matching case on a local node, replayed
@@ -98,7 +98,7 @@ Two suppliers each submit a quote and a client submits a cap, all encrypted as 1
 
 The case goes on through the refusals and changes the specification describes: a request for somebody else's view, a replayed request, a view asked for under another view, a wrong policy version, key context or key epoch, a second scope reaching for the objects of the first, a foreign signature; a release that needs two approvals and is stopped by a revocation between two attestations; expiry; a paused scope; a new policy version that strands what was in flight; and a supplier that leaves, after which a new key epoch is generated without it.
 
-It is run end to end by `backend/loop.py`. The record of the local run is [deployments/anvil/evidence.json](deployments/anvil/evidence.json), described in [docs/local-evidence.md](docs/local-evidence.md): 78 checks, 146 transactions, 87 role processes. The same case was replayed on Sepolia on 2026-11-29: 77 checks, 146 transactions; see [docs/sepolia-evidence.md](docs/sepolia-evidence.md).
+It is run end to end by `backend/loop.py`. The record of the local run is [deployments/anvil/evidence.json](deployments/anvil/evidence.json), described in [docs/local-evidence.md](docs/local-evidence.md): 81 checks, 146 transactions, 84 role processes, under the release rule of revision 0.2.0, in which holders contribute only once the disclosure is `RELEASED`. The same case was replayed on Sepolia on 2026-11-29 from the run made under revision 0.1.x: 77 checks, 146 transactions; see [docs/sepolia-evidence.md](docs/sepolia-evidence.md). A replay of the new run on Sepolia is to follow.
 
 ## Gas
 
@@ -126,7 +126,7 @@ Measured on a local node with the gas rules in force before state creation was r
 | Approve a disclosure | 178,508 to 186,712 |
 | Attest a release (one holder) | 164,323 to 193,792 |
 | Anchor a committed record | 130,286 |
-| The matching case, 146 transactions | 38,829,148 |
+| The matching case, 146 transactions | 38,829,220 |
 
 ## Deployments
 
@@ -138,7 +138,7 @@ Sepolia, chain id 11155111, deployed on 2026-11-29 by `0xd117239736c622C966AF3a9
 | `FHEIFLedger` | [0x3b625A50134b77bF9C22FF09e7089659fDC06841](https://eth-sepolia.blockscout.com/address/0x3b625A50134b77bF9C22FF09e7089659fDC06841) |
 | `FHEIFGrantAuthorizer` | [0x3b626279BEf96Ad34F2E0Ad1b85192679fe8f6C7](https://eth-sepolia.blockscout.com/address/0x3b626279BEf96Ad34F2E0Ad1b85192679fe8f6C7) |
 
-The matching case was run against them as a replay of the recorded steps of the local run: 77 of 77 checks, 146 transactions in blocks 12235135 to 12235300. Nothing was computed during that run. Record in [deployments/sepolia/evidence.json](deployments/sepolia/evidence.json), account in [docs/sepolia-evidence.md](docs/sepolia-evidence.md), method in [docs/sepolia-runbook.md](docs/sepolia-runbook.md).
+The matching case was run against them as a replay of the recorded steps of the local run of revision 0.1.x: 77 of 77 checks, 146 transactions in blocks 12235135 to 12235300. Nothing was computed during that run. Revision 0.2.0 changes no contract and no transaction, only when holders contribute off the ledger; a replay of its recorded run on Sepolia is to follow. Record in [deployments/sepolia/evidence.json](deployments/sepolia/evidence.json), account in [docs/sepolia-evidence.md](docs/sepolia-evidence.md), method in [docs/sepolia-runbook.md](docs/sepolia-runbook.md).
 
 ## Documents
 

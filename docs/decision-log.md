@@ -92,7 +92,7 @@ Operations and evidence can be read by systems that account for work. Whether wo
 
 **Approvals.** How many approvals a release needs is a second question to the authorizer (`requiredApprovals`), by class, view and audience, and the answer under a later policy version can only be higher for earlier objects.
 
-**Authority at the release.** Each holder attests on the ledger before it contributes (`attestRelease`), and the ledger checks the whole authority again in that call. A revocation, an expiry, a pause, a revoked epoch or a new policy version that reaches the ledger before the last required attestation stops the release.
+**Authority at the release.** Each holder attests on the ledger before it contributes (`attestRelease`), and the ledger checks the whole authority again in that call. A revocation, an expiry, a pause, a revoked epoch or a new policy version that reaches the ledger before the last required attestation stops the release. Since revision 0.2.0 no holder contributes before the attestation that completes the quorum; see below.
 
 **Requests in flight end with their policy version.** An operation or a disclosure admitted under a version that is superseded takes no further step and is asked again. One rule and one outcome instead of a rule for every combination of old request and new policy.
 
@@ -107,3 +107,9 @@ Operations and evidence can be read by systems that account for work. Whether wo
 **Roles as processes.** The example backend separates roles by operating-system process and directory on one machine. It proves no input well formed and no partial decryption correct. The conformance statement and the record of the run state all three.
 
 **Evidence on a public network is a replay.** The run with real ciphertexts is made on a local node and records every step of the backend. The run on a public network sends the same transactions with the commitments of the recorded objects and computes nothing, so that it needs no encryption library where it runs; its record says so.
+
+## Revisions after review
+
+**0.2.0: contributions follow the quorum, not the holder's own attestation.** Raised on the discussion topic, 2026-11-30. Revision 0.1.x let a holder contribute once its own attestation was included. In the audit case a revocation after the first attestation stopped the record, but the auditor already held the first holder's contribution and, for that object, needed fewer holders than the epoch requires; a departed holder also keeps its share. Revision 0.2.0 has a holder contribute only once the disclosure is `RELEASED`, that is, after the attestation that completes the release quorum, and not to a disclosure that is `REFUSED` or `EXPIRED`. The ledger already moved a disclosure to `RELEASED` at that attestation and signals it with `DisclosureReleased`, so no interface, transaction or contract changed. Waiting for the quorum costs no liveness: an audience obtains nothing before it has every required contribution in either case, and a holder that never attests lets the request expire, as before. Two alternatives were set aside: a choice between both rules per deployment, which would keep the weaker rule available, and keeping the rule with a note, which would leave the case open.
+
+Departed holders are addressed in Security Considerations and not by a mechanism: revoking an epoch stops releases through the ledger, not decryption by holders acting together outside it. Earlier objects are closed to a departed holder only by conversion to an epoch it holds no share of or by resharing the key, which depends on old shares being erased; both are outside this specification.

@@ -1,113 +1,103 @@
 {
  "fheif": "artifacts/1",
- "run": "20261128-local",
+ "run": "20261201-local",
  "backend": "OpenFHE threshold BFV over bits",
  "bits": 16,
- "gasUsed": 38829148,
+ "gasUsed": 38829220,
  "steps": [
   {
    "method": "ceremony",
    "manifest": {
     "fheif": "key-material/1",
     "context": "0x6ba54c4546771658e4f0e63a1dbb3166b0cf50acc536227029a14713b5ad1396",
-    "jointPublicKey": "0x674d9f855a259012fd40d19cf0f4762d79c32f9b225bf0ebcc09fae1da754d64",
-    "evaluationKey": "0x0d6518f7dbc354309794b7424c0c951269c300dd2ace2b971c449aefacfca999"
+    "jointPublicKey": "0x4fd2af1445c96adbaec9bbb44d4d9927bba9e89da95f216f7df790c0d18e39b9",
+    "evaluationKey": "0x7927b09712003d84978652db7ce74b01041a8249eef0175b257e1707568eb15b"
    }
   },
   {
    "method": "encrypt",
-   "commitment": "5047f4b3949a39bddb3f98b087a3fa75ea8a94a8eeec6229adf33bf34f069e66",
+   "commitment": "fc7c0036706c80b28cc4b15afcfbe0cf53f8ddc1d60087b143847f5dd99a4e2a",
    "report": {
     "bytes": 29399261
    }
   },
   {
    "method": "encrypt",
-   "commitment": "63eaa89d8a7dca4051ba9a6208497eaeaa1f38e935b470ddf54e13e799fcc087",
+   "commitment": "2570786f587a073bfaa6110ea017d02a7663329d86e90f24ff930d4e2605589f",
    "report": {
     "bytes": 29399261
    }
   },
   {
    "method": "encrypt",
-   "commitment": "26a78a4557b63c054ce737219ea4571c100d07068d53df8f531adc601b248e1f",
+   "commitment": "0dafcc9c21389dfa8eedbbdd914c8456200de5ac8821257c1ae976bf87b6eee5",
    "report": {
     "bytes": 29399261
    }
   },
   {
    "method": "execute",
-   "commitment": "e2a6fb6a8eaac78c34a36ab6ea6bc847e4d7a8eaf4ad37bd4e50188308ad02a9",
+   "commitment": "c3564691228dbd981eb654dbe47d43ce872bbb0a898f4b336dc29a87310cecad",
    "report": {
     "program": "best-quote",
     "multiplications": 96,
-    "seconds": 3.85,
+    "seconds": 3.66,
     "bytes": 31236234
    }
   },
   {
    "method": "execute",
-   "commitment": "e2a6fb6a8eaac78c34a36ab6ea6bc847e4d7a8eaf4ad37bd4e50188308ad02a9",
+   "commitment": "c3564691228dbd981eb654dbe47d43ce872bbb0a898f4b336dc29a87310cecad",
    "report": {
     "program": "best-quote",
     "multiplications": 96,
-    "seconds": 3.92,
+    "seconds": 3.41,
     "bytes": 31236234
    }
   },
   {
    "method": "execute",
-   "commitment": "35faacf8eece7deccd361740b1320c0eaaf5c8f6e739033a02dd8e7079517a6e",
+   "commitment": "b2a78e59cffc586d5b705beedf853e51a7300eb4774e55a1a0bf06457f01377c",
    "report": {
     "program": "cap-check",
     "multiplications": 80,
-    "seconds": 3.24,
+    "seconds": 2.73,
     "bytes": 33073207
    }
   },
   {
    "method": "execute",
-   "commitment": "35faacf8eece7deccd361740b1320c0eaaf5c8f6e739033a02dd8e7079517a6e",
+   "commitment": "b2a78e59cffc586d5b705beedf853e51a7300eb4774e55a1a0bf06457f01377c",
    "report": {
     "program": "cap-check",
     "multiplications": 80,
-    "seconds": 3.18,
+    "seconds": 2.74,
     "bytes": 33073207
    }
   },
   {
    "method": "execute",
-   "commitment": "ba2d71311b12299ea8e4e50919383ba15299c5787410634152c54ddc9633b005",
+   "commitment": "7e268b2ce792fa67691d837d1b057b12972aab2bfe1248d465da237fc21846bb",
    "report": {
     "program": "view-client",
     "multiplications": 17,
-    "seconds": 0.87,
+    "seconds": 0.74,
     "bytes": 1836986
    }
   },
   {
    "method": "execute",
-   "commitment": "ba2d71311b12299ea8e4e50919383ba15299c5787410634152c54ddc9633b005",
+   "commitment": "7e268b2ce792fa67691d837d1b057b12972aab2bfe1248d465da237fc21846bb",
    "report": {
     "program": "view-client",
     "multiplications": 17,
-    "seconds": 1.06,
+    "seconds": 0.73,
     "bytes": 1836986
    }
   },
   {
    "method": "execute",
-   "commitment": "43ee158e6c258d09b26744138c3475e27086e7574a68f2e5a697ceffa1fdb4cd",
-   "report": {
-    "program": "view-supplier-a",
-    "multiplications": 1,
-    "seconds": 0.07,
-    "bytes": 1836986
-   }
-  },
-  {
-   "method": "execute",
-   "commitment": "43ee158e6c258d09b26744138c3475e27086e7574a68f2e5a697ceffa1fdb4cd",
+   "commitment": "d56fa9e9da3b58e22f1676c371bf5b7777a7f8ef9e3c13b2864b6edc6cd99392",
    "report": {
     "program": "view-supplier-a",
     "multiplications": 1,
@@ -117,27 +107,37 @@
   },
   {
    "method": "execute",
-   "commitment": "1669d761c83b95a566f97904ade6975f10f4e521e8ab307389137ac771ebe13d",
+   "commitment": "d56fa9e9da3b58e22f1676c371bf5b7777a7f8ef9e3c13b2864b6edc6cd99392",
    "report": {
-    "program": "view-supplier-b",
+    "program": "view-supplier-a",
     "multiplications": 1,
-    "seconds": 0.07,
+    "seconds": 0.04,
     "bytes": 1836986
    }
   },
   {
    "method": "execute",
-   "commitment": "1669d761c83b95a566f97904ade6975f10f4e521e8ab307389137ac771ebe13d",
+   "commitment": "0d7e823d5a04605582b724d5c60434ea12cf7b1274988731f4a7b1c83e6285d2",
    "report": {
     "program": "view-supplier-b",
     "multiplications": 1,
-    "seconds": 0.05,
+    "seconds": 0.06,
     "bytes": 1836986
    }
   },
   {
    "method": "execute",
-   "commitment": "f687de9d1859b263f809e4b6df09fac3a227cd0dcea2dba5bcfcdc776f271b96",
+   "commitment": "0d7e823d5a04605582b724d5c60434ea12cf7b1274988731f4a7b1c83e6285d2",
+   "report": {
+    "program": "view-supplier-b",
+    "multiplications": 1,
+    "seconds": 0.06,
+    "bytes": 1836986
+   }
+  },
+  {
+   "method": "execute",
+   "commitment": "090176375f3d77d106e1185cf6e107f9af087ae6d1974813df50e4ac3f5e074f",
    "report": {
     "program": "view-public",
     "multiplications": 0,
@@ -147,7 +147,7 @@
   },
   {
    "method": "execute",
-   "commitment": "f687de9d1859b263f809e4b6df09fac3a227cd0dcea2dba5bcfcdc776f271b96",
+   "commitment": "090176375f3d77d106e1185cf6e107f9af087ae6d1974813df50e4ac3f5e074f",
    "report": {
     "program": "view-public",
     "multiplications": 0,
@@ -157,7 +157,7 @@
   },
   {
    "method": "partial",
-   "commitment": "30bf4555f6a974cddddc89ba4508163e7177b84735e67eb86e1dfd94e4834de2",
+   "commitment": "74d3a6ee12be5c585d053d10e410b4cdba074c2c3cda201748e6c55c8a8efd8d",
    "report": {
     "holder": "supplier-a",
     "bytes": 919231
@@ -165,7 +165,7 @@
   },
   {
    "method": "partial",
-   "commitment": "0f3288bc7b67245df7fced47dba7f31bbb28ac95a6c3294e9b0a1d5c50ed3a17",
+   "commitment": "1a7ddeb5b8f5afad05563ab81c1547de2009539416f9becede43449aaaf22bf4",
    "report": {
     "holder": "supplier-b",
     "bytes": 919231
@@ -173,7 +173,7 @@
   },
   {
    "method": "partial",
-   "commitment": "92e9b70c89adc4d1b92a50fc9569dd7ba80a64fcb8b167e0c2d614852b9a59db",
+   "commitment": "10962c65350ad23e3cd34580907308907f6f06d5024360ada275aabb7646684c",
    "report": {
     "holder": "client",
     "bytes": 919231
@@ -206,20 +206,20 @@
    "method": "fuse",
    "values": [
     1,
-    0,
-    0,
-    0,
-    0,
-    1,
-    0,
     1,
     1,
-    1,
+    0,
+    0,
     1,
     1,
     1,
     0,
     1,
+    0,
+    0,
+    1,
+    1,
+    0,
     0,
     0,
     1
@@ -227,7 +227,7 @@
   },
   {
    "method": "partial",
-   "commitment": "d6401d40b03f51114b662b94c51a84944d90c21f7a7b2dfed7e988c4d3d33047",
+   "commitment": "aef9fc2b7c5527ffaa3ce2d6f273b3f47458ebca6f11095eafb2c19096a3d7d0",
    "report": {
     "holder": "supplier-a",
     "bytes": 919231
@@ -235,7 +235,7 @@
   },
   {
    "method": "partial",
-   "commitment": "bcc0b1fb894701b6671eebd75174010431186bbf8c53012b2987a2ab48769e8d",
+   "commitment": "d231c792b7e5287098792c9380a0fc7fc1224cfd5c82d76b97c2de75c5617773",
    "report": {
     "holder": "supplier-b",
     "bytes": 919231
@@ -243,7 +243,7 @@
   },
   {
    "method": "partial",
-   "commitment": "4bde772ce7bdabb178340a3c99885b2d883c288819433ef2ce4fee7b79afb821",
+   "commitment": "31b6718c38e7a9e51f67db81cad1b4be4ef4dcb9ef14fae4cf307f5b892f74ac",
    "report": {
     "holder": "client",
     "bytes": 919231
@@ -257,7 +257,7 @@
   },
   {
    "method": "partial",
-   "commitment": "a9d103390e1a3141ab46211672098a135fbec6ce175b85216860e7dec5b96bfc",
+   "commitment": "88d7b8df7070c905d70ee44f14ad25ed5b84f7facd81c4fc4e766b6fcb2d3eef",
    "report": {
     "holder": "supplier-a",
     "bytes": 919231
@@ -265,7 +265,7 @@
   },
   {
    "method": "partial",
-   "commitment": "123293f0cdcfba2a82cee4c1feb7cce900f5cc8b49b6668bbbf2de8e9b8b8928",
+   "commitment": "f96a14b976a60f090e4cf4b7f22ce61589817193320f0a7faaa916e7769a8749",
    "report": {
     "holder": "supplier-b",
     "bytes": 919231
@@ -273,7 +273,7 @@
   },
   {
    "method": "partial",
-   "commitment": "00521c55dae0132b19722b8ef67d7e90f04d35e8296d609b5fa1e2a042ebe08d",
+   "commitment": "beb3836bfddda9456fc77335087cd05eeddc5e51a5d9151141f16cf31c22bf67",
    "report": {
     "holder": "client",
     "bytes": 919231
@@ -287,7 +287,7 @@
   },
   {
    "method": "partial",
-   "commitment": "866146bfe7f797f5c597936d8d5b70505a73e0ec0a7e0474545a191ee455c44f",
+   "commitment": "1db37193a0f8a341539488aa54b6306fa12bab69bdbc06cbf431cb35768849bf",
    "report": {
     "holder": "supplier-a",
     "bytes": 919231
@@ -295,7 +295,7 @@
   },
   {
    "method": "partial",
-   "commitment": "b7f6cb4c6a60ff7bdbdca00c80edc795df97733edff7914200409223d1801051",
+   "commitment": "3e489d5daaa1e01b1454ab8e248677d48a0d99f26b363a2b9b9a5ef02947a26a",
    "report": {
     "holder": "supplier-b",
     "bytes": 919231
@@ -303,7 +303,7 @@
   },
   {
    "method": "partial",
-   "commitment": "586e3f3953fc8c6b41068b48992b6f264a13bcc5680bc83d6a9d4be9dc0c1132",
+   "commitment": "3e8f03a72f7ce711be1568419fc564edd605ae7fe86ebcc93d1a5eea759d71e9",
    "report": {
     "holder": "client",
     "bytes": 919231
@@ -317,38 +317,7 @@
   },
   {
    "method": "partial",
-   "commitment": "af0fa9fd750257a0018c0c558dc175cf9e7ef52928912ca9b3a7c116596acf07",
-   "report": {
-    "holder": "supplier-a",
-    "bytes": 16545937
-   }
-  },
-  {
-   "method": "fuse",
-   "values": [
-    1,
-    0,
-    0,
-    1,
-    0,
-    0,
-    1,
-    1,
-    0,
-    1,
-    1,
-    0,
-    0,
-    0,
-    0,
-    0,
-    1,
-    1
-   ]
-  },
-  {
-   "method": "partial",
-   "commitment": "949ae50e3c367c3b35a01938a3fee6376d85aad73a21e506f8d6b9ca4f1a7770",
+   "commitment": "a0a02a16e4b84325ae55d2f884d8cd6e5c28cb2b8420b453b915db372116d7e0",
    "report": {
     "holder": "supplier-a",
     "bytes": 16545937
@@ -356,7 +325,7 @@
   },
   {
    "method": "partial",
-   "commitment": "9b26b58bde964dd6010e174f691e34cc8d59489386c10462df350a4110a168c9",
+   "commitment": "06f58b79f51400d865b51e1735a98af6de8a7e5789800effa8d7d5ea4016203e",
    "report": {
     "holder": "supplier-b",
     "bytes": 16545937
@@ -364,7 +333,7 @@
   },
   {
    "method": "partial",
-   "commitment": "695ac40b65a0b6f2baa3a18613890aa919fb01e612379dc90177db6ec4e5df85",
+   "commitment": "88713d7ad401aec79176e8b56f2528c9d51ddfb05c1c13278b9a8a25201908a1",
    "report": {
     "holder": "client",
     "bytes": 16545937
@@ -395,7 +364,7 @@
   },
   {
    "method": "partial",
-   "commitment": "029a83f91febf2cbf7357924573888d68eb8f85bedeb90c2033a7540007088bf",
+   "commitment": "b871c75dfd1ba19666ed1464488e6232bc86869025cea3fbdb14d8ee63c196de",
    "report": {
     "holder": "supplier-a",
     "bytes": 919231
@@ -403,15 +372,7 @@
   },
   {
    "method": "partial",
-   "commitment": "49a67230f01368cfbf7164d4b25ec1e68d41e6f7ca59a715568c5c07603a8090",
-   "report": {
-    "holder": "supplier-a",
-    "bytes": 919231
-   }
-  },
-  {
-   "method": "partial",
-   "commitment": "da8357f8db7d891378fd28e4f74039f5b08c8467ecde68af48492d0ef53ef18e",
+   "commitment": "9fa34a1b0302c62c7618f6d791c8da6998554f27b06d605e08414e157feb6cdc",
    "report": {
     "holder": "supplier-b",
     "bytes": 919231
@@ -419,7 +380,7 @@
   },
   {
    "method": "partial",
-   "commitment": "e1965d66aafc1ef84a9d5c28d217a4235230ed7f99b3eccf80bb947bf0dff0cd",
+   "commitment": "d270cebd730e6165f44add0286db64dd9a03d3aa91a29784ae57c32da3f14bb8",
    "report": {
     "holder": "client",
     "bytes": 919231
@@ -436,20 +397,20 @@
    "manifest": {
     "fheif": "key-material/1",
     "context": "0x6ba54c4546771658e4f0e63a1dbb3166b0cf50acc536227029a14713b5ad1396",
-    "jointPublicKey": "0xbd1397162af39ff010250f9d33607703907b266d8e5a20b6794aed67cf840e51",
-    "evaluationKey": "0x1bc646ae88050b261bac4fa4e919f8b138c72df4faef8c8545b9f0e2205a29c0"
+    "jointPublicKey": "0xa7459fdca7d1ff76a378ba2e0ac16b62bf3f1170bf27b77ba8c8fba3851cd5f4",
+    "evaluationKey": "0x865eb6771de19405b0abde119d8db9c1e178550fcf87235ed80c8d7f2916c7c5"
    }
   },
   {
    "method": "encrypt",
-   "commitment": "f82e55c560f8dd8eba10ee71710467710089a3107d6ce1b006069da2ec33e049",
+   "commitment": "a24be029fe068e335091c956fe8832e72386a792e8e59a8de95da135d5815a0b",
    "report": {
     "bytes": 29399261
    }
   },
   {
    "method": "partial",
-   "commitment": "f66b1f80c9ae01ce99342f5df9ecfd6c56504f6163629a9f1f080744a7a99380",
+   "commitment": "2bd613dea162e2983febce3cbe73a0ab97da9f97e82da7f4a81935e0265f6b7c",
    "report": {
     "holder": "supplier-a",
     "bytes": 14707501
@@ -457,7 +418,7 @@
   },
   {
    "method": "partial",
-   "commitment": "d5b250695822277d54d6bd1c482db41c1b5252e4d779c3f19ed5efc0af7d287d",
+   "commitment": "6f8ddea5fadd78255eeb8d9375895343c2c87928eb012a6f19d641640dc3d88c",
    "report": {
     "holder": "supplier-b",
     "bytes": 14707501
@@ -465,7 +426,7 @@
   },
   {
    "method": "partial",
-   "commitment": "0cb4a943c9696b6e6217048b9ad1f37d85eb25473be9955f474736667580d03d",
+   "commitment": "02158bc285d3eee71ff59f86d047ce066c790bd3b65bd8ed1fe31b1c6955bb9d",
    "report": {
     "holder": "client",
     "bytes": 14707501
@@ -475,12 +436,6 @@
    "method": "fuse",
    "values": [
     0,
-    1,
-    0,
-    0,
-    0,
-    1,
-    1,
     0,
     1,
     1,
@@ -488,13 +443,19 @@
     0,
     0,
     0,
+    1,
     0,
+    1,
+    0,
+    0,
+    1,
+    1,
     1
    ]
   },
   {
    "method": "partial",
-   "commitment": "4f3a14d4d1322fbfcf4f3c1117fe431a5f68623276e78db2da99a11738e528f1",
+   "commitment": "ea90b1903a4c9c34bd05b2b071c379f6e88d17f8c6803a280a1d06b167cfd390",
    "report": {
     "holder": "supplier-a",
     "bytes": 14707501
@@ -502,7 +463,7 @@
   },
   {
    "method": "partial",
-   "commitment": "e5748821600ceb8dcac45b296399b15c97cdbf1111138e95bca3e5f3d3a32cb3",
+   "commitment": "f3e082912d3f1c6544e9e19e6ff2d9d64447b68c19598bda871c116d5a1bbc3f",
    "report": {
     "holder": "client",
     "bytes": 14707501
@@ -510,7 +471,7 @@
   },
   {
    "method": "partial",
-   "commitment": "e18c0644ead475f5f21c9b72e160a553b962026f9e47a2cdc58d4ce124691e8a",
+   "commitment": "df5436db9fed6d1bb53ff0850f523601ff7ba9fc8927011973c96951e839182a",
    "report": {
     "holder": "supplier-d",
     "bytes": 14707501
@@ -539,7 +500,7 @@
   },
   {
    "method": "partial",
-   "commitment": "5a2fac75299f23127bc1d344c978c3f75241aabe9b572897bc222be44923cc2f",
+   "commitment": "485460db8a0488a36089b24411e8b9d59b236616b5c2ec82fafcb22292d4f322",
    "report": {
     "holder": "supplier-a",
     "bytes": 919231
@@ -547,7 +508,7 @@
   },
   {
    "method": "partial",
-   "commitment": "f6c9dbd33ad65c23ae6b26cefbea26d4efdbcb3dba1828b3c13c4fdd653b1d4b",
+   "commitment": "7ab130ca8355053f2566e1802aab49c625d7312b28b8929aa5cd710e0a42a693",
    "report": {
     "holder": "supplier-b",
     "bytes": 919231
@@ -555,7 +516,7 @@
   },
   {
    "method": "partial",
-   "commitment": "406051d3e689cf0d1a9d8cb91b9028b9dbea558be9d416f3034ba92d2d7f5567",
+   "commitment": "c3b21fa910cacc40b658e57c620e1dbce0a74c21d9c455e6f05bc41260da6023",
    "report": {
     "holder": "client",
     "bytes": 919231
@@ -586,88 +547,88 @@
   },
   {
    "method": "encrypt",
-   "commitment": "58e81c06c77a0defbbf08012b0f3f0c4f50e6a1932d2d918c596c184f611a95b",
+   "commitment": "a7c2188492737ffe83ebafb46349399797d7f3bb7f20a11db4088b09f3e85427",
    "report": {
     "bytes": 29399261
    }
   },
   {
    "method": "encrypt",
-   "commitment": "77e08b615f56763f8a4073b5c63e0557714014736df07110b34bcd099e74268c",
+   "commitment": "19fc3513b662e4d2ced950a90b09411bdb5b9393d88611858cd1a9605ff95a95",
    "report": {
     "bytes": 29399261
    }
   },
   {
    "method": "encrypt",
-   "commitment": "265fc4bd3ad7495497966364df03203c487c604f72a006454829a1a209e11385",
+   "commitment": "2aa53f9e55c58d6a34786d5df1a1cd31e12a18d0f9d6ec9c398c89512ead4fa0",
    "report": {
     "bytes": 29399261
    }
   },
   {
    "method": "execute",
-   "commitment": "b1af507c5624020fc0aabc37eacc755725b3b5227956d8f59cbb7a011b1c782a",
+   "commitment": "a5f8eb743194bfc1cc9e5218e4bd12e7773e5023813fc6c1eb1c401f2bbaa1a0",
    "report": {
     "program": "best-quote",
     "multiplications": 96,
-    "seconds": 3.68,
+    "seconds": 3.28,
     "bytes": 31236234
    }
   },
   {
    "method": "execute",
-   "commitment": "b1af507c5624020fc0aabc37eacc755725b3b5227956d8f59cbb7a011b1c782a",
+   "commitment": "a5f8eb743194bfc1cc9e5218e4bd12e7773e5023813fc6c1eb1c401f2bbaa1a0",
    "report": {
     "program": "best-quote",
     "multiplications": 96,
-    "seconds": 3.77,
+    "seconds": 3.24,
     "bytes": 31236234
    }
   },
   {
    "method": "execute",
-   "commitment": "320d84aa0a0baa352d055d1b5e5ba315df206ca7c7b4bf6af3e3ccb2f27e9f9b",
+   "commitment": "601625134295aecc0bfa6cbbc24c98ee1f3b8d36f214114bc7794edf821c4f47",
    "report": {
     "program": "cap-check",
     "multiplications": 80,
-    "seconds": 3.14,
+    "seconds": 2.78,
     "bytes": 33073207
    }
   },
   {
    "method": "execute",
-   "commitment": "320d84aa0a0baa352d055d1b5e5ba315df206ca7c7b4bf6af3e3ccb2f27e9f9b",
+   "commitment": "601625134295aecc0bfa6cbbc24c98ee1f3b8d36f214114bc7794edf821c4f47",
    "report": {
     "program": "cap-check",
     "multiplications": 80,
-    "seconds": 3.32,
+    "seconds": 2.66,
     "bytes": 33073207
    }
   },
   {
    "method": "execute",
-   "commitment": "ce410d48aa55fa14766190602dedb0b4750d4696c10b20e1cedf5aefe59be908",
+   "commitment": "f944662e41545a16622fdcbf3dad304b5f389284b5e62472cf7ba08e6b95f46d",
    "report": {
     "program": "view-client",
     "multiplications": 17,
-    "seconds": 0.82,
+    "seconds": 0.81,
     "bytes": 1836986
    }
   },
   {
    "method": "execute",
-   "commitment": "ce410d48aa55fa14766190602dedb0b4750d4696c10b20e1cedf5aefe59be908",
+   "commitment": "f944662e41545a16622fdcbf3dad304b5f389284b5e62472cf7ba08e6b95f46d",
    "report": {
     "program": "view-client",
     "multiplications": 17,
-    "seconds": 0.8,
+    "seconds": 0.7,
     "bytes": 1836986
    }
   },
   {
    "method": "partial",
-   "commitment": "d98268ac83ec80c25079690ef58d688418b8eb82f685fdfb0e2faaf4f247f09a",
+   "commitment": "592cac2908d0d6d111fb2234f7d3a94b45ca2713613705949cb320adf806e799",
    "report": {
     "holder": "supplier-a",
     "bytes": 919231
@@ -675,7 +636,7 @@
   },
   {
    "method": "partial",
-   "commitment": "891887babec00c3a8648cf266ea9a9875e4a9640ac25564a0c05eb85b311f702",
+   "commitment": "38b526c0817a78fbd8f3ef90bbb08ab581e5fc0861120ddd2e06dc9465cc732a",
    "report": {
     "holder": "client",
     "bytes": 919231
@@ -683,7 +644,7 @@
   },
   {
    "method": "partial",
-   "commitment": "d670adafed6ae2d52959f3137877879cf53ccb6ba24768bcdefa49957a59557a",
+   "commitment": "c6bee9c13086830a7e692d9fe5cbe7484fbf9ee57b234c4255300233cacf3464",
    "report": {
     "holder": "supplier-d",
     "bytes": 919231
